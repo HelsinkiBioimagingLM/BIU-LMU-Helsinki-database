@@ -16,12 +16,12 @@ facility:
   public_site_url: "https://helsinkibioimaginglm.github.io/BIU-LMU-Helsinki-database/lmu/"
   source_repository_url: "https://github.com/HelsinkiBioimagingLM/BIU-LMU-Helsinki-database"
   # Not stated on the unit's pages; question for staff.
-  contact_url: ""
+  contact_url: "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/lmu-staff-and-contact-information"
   organization_url: "https://www.helsinki.fi/en/infrastructures/bioimaging/light-microscopy-unit"
   non_public_instrument_ids: []
   acknowledgements:
     # Not stated on the unit's pages; question for staff.
-    standard: ""
+    standard: "Imaging was performed at the Light Microscopy Unit, Institute of Biotechnology, supported by HiLIFE and Biocenter Finland."
 branding:
   logo: "assets/images/logo.svg"
   favicon: "assets/images/favicon.svg"

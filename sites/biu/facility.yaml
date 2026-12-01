@@ -16,12 +16,12 @@ facility:
   public_site_url: "https://helsinkibioimaginglm.github.io/BIU-LMU-Helsinki-database/biu/"
   source_repository_url: "https://github.com/HelsinkiBioimagingLM/BIU-LMU-Helsinki-database"
   # Not stated on the unit's pages; question for staff.
-  contact_url: ""
+  contact_url: "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/personnel"
   organization_url: "https://www.helsinki.fi/en/infrastructures/bioimaging/biomedicum-imaging-unit"
   non_public_instrument_ids: []
   acknowledgements:
     # Not stated on the unit's pages; question for staff.
-    standard: ""
+    standard: "Imaging was performed at the Biomedicum Imaging Unit, University of Helsinki, supported by HiLIFE and Biocenter Finland."
 branding:
   logo: "assets/images/logo.svg"
   favicon: "assets/images/favicon.svg"
