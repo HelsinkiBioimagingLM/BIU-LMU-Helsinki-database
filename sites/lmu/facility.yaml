@@ -1,0 +1,26 @@
+# Light Microscopy Unit (LMU), University of Helsinki — site configuration.
+#
+# Sources (read 2026-12-01):
+#   https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments
+#   https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/
+#
+# Values left empty are not stated in those sources; they are open questions for
+# LMU staff (see docs/import_review.md), not values to fill in by assumption.
+facility:
+  short_name: "LMU"
+  full_name: "Light Microscopy Unit, University of Helsinki"
+  site_name: "LMU Microscopy Dashboard"
+  site_description: "Microscope inventory and optical-path documentation for the Light Microscopy Unit (LMU), University of Helsinki, Viikki campus."
+  # Not decided yet: where the LMU dashboard will be published.
+  public_site_url: ""
+  source_repository_url: ""
+  # Not stated on the unit's pages; question for staff.
+  contact_url: ""
+  organization_url: "https://www.helsinki.fi/en/infrastructures/bioimaging/light-microscopy-unit"
+  non_public_instrument_ids: []
+  acknowledgements:
+    # Not stated on the unit's pages; question for staff.
+    standard: ""
+branding:
+  logo: "assets/images/logo.svg"
+  favicon: "assets/images/favicon.svg"

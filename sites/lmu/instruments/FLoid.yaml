@@ -1,0 +1,116 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Widefield/FLoid/
+#         (last modified 2024/01/24)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/spinning-disc-widefield-microscopes
+instrument:
+  display_name: FLoid
+  instrument_id: scope-floid
+  manufacturer: Thermo Fisher Scientific
+  model: FLoid
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: ''
+  ocular_availability: unknown
+  location: Room 2036d
+  notes: >-
+    For routine sample checks; free of charge, first come first served (wiki and
+    helsinki.fi). Turn the microscope off when done. The wiki also lists a relief phase
+    transmitted-light channel; its source and path are not documented, so it is not
+    modelled as a light path yet.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Widefield/FLoid/
+capabilities:
+  imaging_modes:
+  - widefield_fluorescence
+  contrast_methods: []
+  readouts: []
+  workflows: []
+  assay_operations: []
+  non_optical: []
+modules: []
+software_status: unknown
+software: []
+hardware:
+  scanner:
+    type: none
+    notes: ''
+    url: ''
+  detectors:
+  - id: sony_icx445_ccd
+    kind: ccd
+    manufacturer: Sony
+    model: ICX445 EXview HAD CCD
+    notes: 1.3 MP, 1/3" sensor (as listed on the wiki).
+    url: ''
+  objectives:
+  - id: 20x
+    manufacturer: ''
+    model: Plan Fluorite 20x/0.45
+    magnification: 20.0
+    numerical_aperture: 0.45
+    immersion: ''
+    correction: plan_fluorite
+    is_installed: true
+    specialties: []
+    notes: Manufacturer, immersion and working distance not stated on the wiki.
+    url: ''
+  sources:
+  - id: fluorescence_led
+    kind: led
+    manufacturer: ''
+    model: ''
+    role: excitation
+    notes: Wiki states the illumination LED power is adjustable; LED wavelengths and whether there is one LED per channel are not stated.
+    url: ''
+  optical_path_elements:
+  - id: fluorescence_channels
+    name: Fluorescence channels
+    stage_role: cube
+    element_type: selector
+    selection_mode: exclusive
+    notes: Channel excitation/emission bands as listed on the wiki; mechanism and dichroics not stated.
+    positions:
+      Pos_1:
+        name: Blue
+        component_type: filter_cube
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 390
+          width_nm: 40
+        emission_filter:
+          component_type: bandpass
+          center_nm: 446
+          width_nm: 33
+      Pos_2:
+        name: Green
+        component_type: filter_cube
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 482
+          width_nm: 18
+        emission_filter:
+          component_type: bandpass
+          center_nm: 532
+          width_nm: 59
+      Pos_3:
+        name: Red
+        component_type: filter_cube
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 586
+          width_nm: 15
+        emission_filter:
+          component_type: bandpass
+          center_nm: 646
+          width_nm: 68
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes:
+  - widefield_fluorescence
+  illumination_sequence:
+  - source_id: fluorescence_led
+  - optical_path_element_id: fluorescence_channels
+  detection_sequence:
+  - optical_path_element_id: fluorescence_channels
+  - endpoint_id: sony_icx445_ccd

@@ -1,0 +1,279 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Widefield/Leica%20DM6000B/
+#         (last modified 2025/02/04)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/spinning-disc-widefield-microscopes
+instrument:
+  display_name: Leica DM6000B
+  instrument_id: scope-leica-dm6000b
+  manufacturer: Leica Microsystems
+  model: DM6000 B
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: upright
+  ocular_availability: unknown
+  location: Room 2028,2
+  notes: >-
+    Fully motorized upright microscope with Leica STP8000 remote controller. The wiki
+    lists motorized polarisation contrast and DIC; helsinki.fi also lists bright field.
+    The transmitted-light source and path for these are not documented, so they are not
+    modelled as light paths yet.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Widefield/Leica%20DM6000B/
+capabilities:
+  imaging_modes:
+  - widefield_fluorescence
+  contrast_methods: []
+  readouts: []
+  workflows: []
+  assay_operations: []
+  non_optical: []
+modules:
+- type: motorized_stage
+  manufacturer: Märzhäuser
+  model: 130x85 S4
+  notes: Motorized xy-stage.
+  url: ''
+software_status: documented
+software:
+- role: acquisition
+  name: Leica LAS X
+  version: 3.7.5
+  developer: Leica Microsystems
+  notes: Wiki lists "LAS X 3.6.1 17.5.2022" and "LAS X 3.7.5 16.7.2024".
+  url: ''
+hardware:
+  scanner:
+    type: none
+    notes: ''
+    url: ''
+  stages:
+  - type: xy_motorized
+    manufacturer: Märzhäuser
+    model: 130x85 S4
+  magnification_changers:
+  - manufacturer: Leica Microsystems
+    model: Optovar
+    magnification: 1.25
+    notes: Wiki lists a 1x, 1.25x, 1.6x optovar.
+    url: ''
+  - manufacturer: Leica Microsystems
+    model: Optovar
+    magnification: 1.6
+    notes: Wiki lists a 1x, 1.25x, 1.6x optovar.
+    url: ''
+  detectors:
+  - id: orca_flash4_v2
+    kind: scmos
+    manufacturer: Hamamatsu
+    model: ORCA-Flash4.0 V2
+    sensor_format_px: 2048 x 2048
+    notes: USB 3.0; 1.2x C-mount.
+    url: ''
+  - id: leica_dmc2900
+    kind: cmos
+    manufacturer: Leica Microsystems
+    model: DMC2900
+    sensor_format_px: 2048 x 1536
+    notes: CMOS colour camera; USB 3.0; 0.70x C-mount.
+    url: ''
+  objectives:
+  - id: 2_5x_air
+    manufacturer: Leica Microsystems
+    model: PL Fluotar 2.5x/0.07
+    magnification: 2.5
+    numerical_aperture: 0.07
+    immersion: air
+    correction: plan_fluorite
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 5x_air
+    manufacturer: Leica Microsystems
+    model: HCX PL Fluotar 5x/0.15
+    magnification: 5.0
+    numerical_aperture: 0.15
+    immersion: air
+    correction: plan_fluorite
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 10x_air
+    manufacturer: Leica Microsystems
+    model: HC PL APO 10x/0.4 CS
+    magnification: 10.0
+    numerical_aperture: 0.4
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 20x_air
+    manufacturer: Leica Microsystems
+    model: HC PL APO 20x/0.7 CS
+    magnification: 20.0
+    numerical_aperture: 0.7
+    working_distance: 0.59 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 20x_multi
+    manufacturer: Leica Microsystems
+    model: HCX PL APO 20x/0.7 Imm Corr Lbd.bl.
+    magnification: 20.0
+    numerical_aperture: 0.7
+    working_distance: 0.26 mm
+    immersion: multi
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - multi_immersion
+    - correction_collar
+    notes: Water, glycerol or oil immersion (as listed on the wiki).
+    url: ''
+  - id: 40x_oil
+    manufacturer: Leica Microsystems
+    model: HCX PL APO 40x/1.25-0.75 Oil
+    magnification: 40.0
+    numerical_aperture: 1.25
+    working_distance: 0.10 mm
+    immersion: oil
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: Variable NA 1.25-0.75 (as listed on the wiki); maximum recorded.
+    url: ''
+  - id: 63x_oil
+    manufacturer: Leica Microsystems
+    model: HCX PL APO 63x/1.40-0.60 Lbd.bl. Oil
+    magnification: 63.0
+    numerical_aperture: 1.4
+    working_distance: 0.10 mm
+    immersion: oil
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: Variable NA 1.40-0.60 (as listed on the wiki); maximum recorded.
+    url: ''
+  sources:
+  - id: leica_el6000
+    kind: metal_halide
+    manufacturer: Leica Microsystems
+    model: EL 6000
+    role: excitation
+    notes: ''
+    url: ''
+  optical_path_elements:
+  - id: filter_cubes
+    name: Filter cubes
+    stage_role: cube
+    element_type: turret
+    selection_mode: exclusive
+    notes: Semrock BrightLine sets with excitation/emission bands as listed on the wiki; dichroics not stated. FPbase https://www.fpbase.org/microscope/xEakizhreS7n3FcWzzhitV/
+    positions:
+      Pos_1:
+        name: DAPI-5060C
+        component_type: filter_cube
+        manufacturer: Semrock
+        product_code: DAPI-5060C
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 377
+          width_nm: 50
+        emission_filter:
+          component_type: bandpass
+          center_nm: 447
+          width_nm: 60
+      Pos_2:
+        name: CFP-2432C
+        component_type: filter_cube
+        manufacturer: Semrock
+        product_code: CFP-2432C
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 438
+          width_nm: 24
+        emission_filter:
+          component_type: bandpass
+          center_nm: 483
+          width_nm: 32
+      Pos_3:
+        name: GFP-4050B
+        component_type: filter_cube
+        manufacturer: Semrock
+        product_code: GFP-4050B
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 466
+          width_nm: 40
+        emission_filter:
+          component_type: bandpass
+          center_nm: 525
+          width_nm: 50
+      Pos_4:
+        name: TRITC-B
+        component_type: filter_cube
+        manufacturer: Semrock
+        product_code: TRITC-B
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 543
+          width_nm: 22
+        emission_filter:
+          component_type: bandpass
+          center_nm: 593
+          width_nm: 40
+      Pos_5:
+        name: LED-mCherry-A
+        component_type: filter_cube
+        manufacturer: Semrock
+        product_code: LED-mCherry-A
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 578
+          width_nm: 21
+        emission_filter:
+          component_type: bandpass
+          center_nm: 641
+          width_nm: 75
+      Pos_6:
+        name: Cy5-4040C
+        component_type: filter_cube
+        manufacturer: Semrock
+        product_code: Cy5-4040C
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 628
+          width_nm: 40
+        emission_filter:
+          component_type: bandpass
+          center_nm: 692
+          width_nm: 40
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes:
+  - widefield_fluorescence
+  illumination_sequence:
+  - source_id: leica_el6000
+  - optical_path_element_id: filter_cubes
+  detection_sequence:
+  - optical_path_element_id: filter_cubes
+  - branches:
+      selection_mode: exclusive
+      items:
+      - branch_id: to_orca
+        label: To Hamamatsu ORCA-Flash4.0 V2
+        mode: selected
+        sequence:
+        - endpoint_id: orca_flash4_v2
+      - branch_id: to_dmc2900
+        label: To Leica DMC2900 colour camera
+        mode: selected
+        sequence:
+        - endpoint_id: leica_dmc2900

@@ -1,0 +1,325 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Super-resolution/Leica%20TCS%20SP8%20STED%203X%20CW%203D/
+#         (last modified 2024/02/01)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/confocal-microscopes
+instrument:
+  display_name: Leica TCS SP8 STED 3X CW 3D
+  instrument_id: scope-leica-tcs-sp8-sted-3x
+  manufacturer: Leica Microsystems
+  model: TCS SP8 STED 3X CW 3D
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room 2036a
+  notes: >-
+    Fully motorized inverted Leica DMI8 stand. STED with the 592 nm depletion laser using
+    the 93x glycerol objective (helsinki.fi); one-colour STED works with most green dyes,
+    two-colour STED needs very specific dyes. 3D STED module. FRAP booster gives lower
+    spatial resolution during FRAP. VIS and UV AOTFs. The transmitted-light PMT is
+    listed but the transmitted-light source and path are not documented.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Super-resolution/Leica%20TCS%20SP8%20STED%203X%20CW%203D/
+capabilities:
+  imaging_modes:
+  - confocal_point
+  - sted
+  contrast_methods: []
+  readouts: []
+  workflows:
+  - super_resolution
+  assay_operations:
+  - frap
+  non_optical: []
+modules:
+- type: hardware_autofocus
+  manufacturer: Leica Microsystems
+  model: Adaptive Focus Control (AFC)
+  notes: ''
+  url: ''
+- type: incubation
+  manufacturer: Life Imaging Services
+  model: The Cube, The Box and The Brick
+  notes: LIS incubation system as listed on the wiki.
+  url: ''
+- type: frap
+  manufacturer: Leica Microsystems
+  model: FRAP booster
+  notes: Lower spatial resolution during FRAP (wiki).
+  url: ''
+- type: motorized_stage
+  manufacturer: ''
+  model: ''
+  notes: Motorized xy-stage.
+  url: ''
+software_status: documented
+software:
+- role: acquisition
+  name: Leica LAS X
+  version: 3.5.7
+  developer: Leica Microsystems
+  notes: Wiki lists LAS X 3.5.2 (14.1.2019), 3.5.6 (10.12.2019) and 3.5.7 (19.11.2020).
+  url: ''
+hardware:
+  scanner:
+    type: ''
+    notes: Scanner type not stated on the wiki.
+    url: ''
+  hardware_autofocus:
+    is_installed: true
+    type: ''
+  stages:
+  - type: xy_motorized
+    manufacturer: ''
+    model: ''
+  - type: other
+    manufacturer: Leica Microsystems
+    model: SuperZ galvanometric stage
+  detectors:
+  - id: pmt_1
+    kind: pmt
+    manufacturer: Leica Microsystems
+    model: PMT
+    notes: One of three fluorescence PMTs.
+    url: ''
+  - id: pmt_2
+    kind: pmt
+    manufacturer: Leica Microsystems
+    model: PMT
+    notes: One of three fluorescence PMTs.
+    url: ''
+  - id: pmt_3
+    kind: pmt
+    manufacturer: Leica Microsystems
+    model: PMT
+    notes: One of three fluorescence PMTs.
+    url: ''
+  - id: hyd_gaasp
+    kind: hyd
+    manufacturer: Leica Microsystems
+    model: HyD GaAsP photon counting detector
+    notes: ''
+    url: ''
+  - id: transmitted_pmt
+    kind: pmt
+    manufacturer: Leica Microsystems
+    model: Transmitted-light PMT
+    notes: Transmitted-light source and path not documented.
+    url: ''
+  objectives:
+  - id: 10x_air
+    manufacturer: Leica Microsystems
+    model: HC PL APO 10x/0.40 CS2
+    magnification: 10.0
+    numerical_aperture: 0.4
+    working_distance: 2.56 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 20x_multi
+    manufacturer: Leica Microsystems
+    model: HC PL APO 20x/0.75 IMM CORR CS2
+    magnification: 20.0
+    numerical_aperture: 0.75
+    working_distance: 0.66 mm
+    immersion: multi
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - multi_immersion
+    - correction_collar
+    notes: Water, glycerol or oil immersion (as listed on the wiki).
+    url: ''
+  - id: 63x_water
+    manufacturer: Leica Microsystems
+    model: HC PL APO 63x/1.20 W motCORR CS2
+    magnification: 63.0
+    numerical_aperture: 1.2
+    working_distance: 0.3 mm
+    immersion: water
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - correction_collar
+    notes: Motorized correction collar for coverslip thickness correction.
+    url: ''
+  - id: 93x_glycerol
+    manufacturer: Leica Microsystems
+    model: HC PL APO 93x/1.30 motCORR STED WHITE
+    magnification: 93.0
+    numerical_aperture: 1.3
+    working_distance: 0.3 mm
+    immersion: glycerol
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - sted
+    - correction_collar
+    notes: Motorized correction collar. Objective used for STED (helsinki.fi).
+    url: ''
+  - id: 100x_oil_on_request
+    manufacturer: Leica Microsystems
+    model: HC PL APO 100x/1.40 STED WHITE
+    magnification: 100.0
+    numerical_aperture: 1.4
+    immersion: oil
+    correction: plan_apochromat
+    is_installed: false
+    specialties:
+    - sted
+    notes: Available by request (wiki).
+    url: ''
+  sources:
+  - id: laser_405
+    kind: laser
+    technology: diode
+    role: excitation
+    manufacturer: ''
+    model: 405 nm diode (UV)
+    wavelength_nm: 405
+    power: 50 mW
+    notes: ''
+    url: ''
+  - id: laser_458_argon
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: Argon 458 nm
+    wavelength_nm: 458
+    power: 7 mW
+    notes: ''
+    url: ''
+  - id: laser_476_argon
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: Argon 476 nm
+    wavelength_nm: 476
+    power: 10 mW
+    notes: ''
+    url: ''
+  - id: laser_488_argon
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: Argon 488 nm
+    wavelength_nm: 488
+    power: 35 mW
+    notes: ''
+    url: ''
+  - id: laser_496_argon
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: Argon 496 nm
+    wavelength_nm: 496
+    power: 10 mW
+    notes: ''
+    url: ''
+  - id: laser_514_argon
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: Argon 514 nm
+    wavelength_nm: 514
+    power: 35 mW
+    notes: ''
+    url: ''
+  - id: laser_561_dpss
+    kind: laser
+    technology: dpss
+    role: excitation
+    manufacturer: ''
+    model: DPSS 561 nm
+    wavelength_nm: 561
+    power: 20 mW
+    notes: ''
+    url: ''
+  - id: laser_633_hene
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: HeNe 633 nm
+    wavelength_nm: 633
+    power: 12 mW
+    notes: ''
+    url: ''
+  - id: laser_592_sted
+    kind: laser
+    role: depletion
+    timing_mode: cw
+    manufacturer: ''
+    model: 592 nm CW STED depletion laser
+    wavelength_nm: 592
+    power: ''
+    notes: Power and depletion target dyes not stated on the wiki.
+    url: ''
+  optical_path_elements:
+  - id: main_beam_splitter
+    name: Main beam splitter
+    stage_role: dichroic
+    element_type: turret
+    selection_mode: exclusive
+    notes: Beam splitter positions as listed on the wiki; transmission spectra not stated.
+    positions:
+      Pos_1:
+        name: RT 15/85
+      Pos_2:
+        name: Substrat
+      Pos_3:
+        name: DD 458/514
+        component_type: multiband_dichroic
+      Pos_4:
+        name: TD 458/514/561
+        component_type: multiband_dichroic
+      Pos_5:
+        name: DD 488/561
+        component_type: multiband_dichroic
+      Pos_6:
+        name: TD 488/561/633
+        component_type: multiband_dichroic
+  endpoints: []
+light_paths:
+- id: confocal_point
+  route_type: confocal_point
+  imaging_modes:
+  - confocal_point
+  - sted
+  illumination_sequence:
+  - source_id: laser_405
+  - source_id: laser_458_argon
+  - source_id: laser_476_argon
+  - source_id: laser_488_argon
+  - source_id: laser_496_argon
+  - source_id: laser_514_argon
+  - source_id: laser_561_dpss
+  - source_id: laser_633_hene
+  - source_id: laser_592_sted
+  - optical_path_element_id: main_beam_splitter
+  detection_sequence:
+  - optical_path_element_id: main_beam_splitter
+  - branches:
+      selection_mode: multiple
+      items:
+      - branch_id: to_pmt_1
+        label: To PMT 1
+        mode: selected
+        sequence:
+        - endpoint_id: pmt_1
+      - branch_id: to_pmt_2
+        label: To PMT 2
+        mode: selected
+        sequence:
+        - endpoint_id: pmt_2
+      - branch_id: to_pmt_3
+        label: To PMT 3
+        mode: selected
+        sequence:
+        - endpoint_id: pmt_3
+      - branch_id: to_hyd
+        label: To HyD GaAsP
+        mode: selected
+        sequence:
+        - endpoint_id: hyd_gaasp

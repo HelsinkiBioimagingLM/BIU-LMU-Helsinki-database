@@ -1,0 +1,306 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Point%20scanning%20confocal/Olympus%20FV4000/
+#         (last modified 2026/10/16)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/confocal-microscopes
+instrument:
+  display_name: Olympus FV4000
+  instrument_id: scope-olympus-fv4000
+  manufacturer: Olympus
+  model: FV4000
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room 2036c
+  notes: >-
+    FV4000 confocal scanner on an Olympus IX83 inverted microscope. Galvo scanner
+    64x64 to 4096x4096 px, pixel dwell 0.25-1000 us; resonant scanner 1024x1024 up to
+    15 fps, 1024x512 up to 30 fps, 1024x32 up to 438 fps. Main beam splitters listed on
+    the wiki (405/488/561/640/730; 445/514/594/685; 405/488/594; 405-445/514/561;
+    BS 90/10). A high-power LED fluorescence source is listed; its path is not
+    documented.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Point%20scanning%20confocal/Olympus%20FV4000/
+capabilities:
+  imaging_modes:
+  - confocal_point
+  contrast_methods:
+  - dic
+  readouts: []
+  workflows:
+  - live_cell_imaging
+  assay_operations: []
+  non_optical: []
+modules:
+- type: hardware_autofocus
+  manufacturer: Olympus
+  model: TruFocus
+  notes: Z-drift compensation.
+  url: ''
+- type: incubation
+  manufacturer: ''
+  model: cellVIVO
+  notes: 37 °C, CO2 enrichment (wiki).
+  url: ''
+software_status: documented
+software:
+- role: acquisition
+  name: cellSens
+  version: 3.2.1.85
+  developer: Olympus
+  notes: ''
+  url: ''
+hardware:
+  scanner:
+    type: galvo
+    notes: Galvo and resonant scanners are both installed (wiki); the schema records one scanner type.
+    url: ''
+  hardware_autofocus:
+    is_installed: true
+    type: ''
+  environment:
+    temperature_control: true
+    temperature_range: 37 °C
+    co2_control: true
+    notes: cellVIVO incubation.
+  detectors:
+  - id: silvir_1
+    kind: ''
+    manufacturer: Olympus
+    model: SilVIR detector
+    notes: One of four SilVIR detectors. No matching detector kind in vocab/detector_kinds.yaml.
+    url: ''
+  - id: silvir_2
+    kind: ''
+    manufacturer: Olympus
+    model: SilVIR detector
+    notes: One of four SilVIR detectors. No matching detector kind in vocab/detector_kinds.yaml.
+    url: ''
+  - id: silvir_3
+    kind: ''
+    manufacturer: Olympus
+    model: SilVIR detector
+    notes: One of four SilVIR detectors. No matching detector kind in vocab/detector_kinds.yaml.
+    url: ''
+  - id: silvir_4
+    kind: ''
+    manufacturer: Olympus
+    model: SilVIR detector
+    notes: One of four SilVIR detectors. No matching detector kind in vocab/detector_kinds.yaml.
+    url: ''
+  - id: transmitted_detector
+    kind: ''
+    manufacturer: Olympus
+    model: Transmitted-light detector
+    notes: Detector type not stated.
+    url: ''
+  objectives:
+  - id: 4x_air
+    manufacturer: Olympus
+    model: UPLXAPO 4x/0.16
+    magnification: 4.0
+    numerical_aperture: 0.16
+    working_distance: 13.0 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 10x_air
+    manufacturer: Olympus
+    model: UPLXAPO 10x/0.40
+    magnification: 10.0
+    numerical_aperture: 0.4
+    working_distance: 3.1 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 20x_air
+    manufacturer: Olympus
+    model: UPLXAPO 20x/0.80
+    magnification: 20.0
+    numerical_aperture: 0.8
+    working_distance: 0.6 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 30x_silicone
+    manufacturer: Olympus
+    model: UPLSAPO 30x/1.05 Silicone
+    magnification: 30.0
+    numerical_aperture: 1.05
+    working_distance: 0.80 mm
+    immersion: silicone
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 40x_silicone
+    manufacturer: Olympus
+    model: UPLSAPO 40x/1.25 Silicone
+    magnification: 40.0
+    numerical_aperture: 1.25
+    working_distance: 0.30 mm
+    immersion: silicone
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 60x_oil
+    manufacturer: Olympus
+    model: UPLXAPO 60x/1.42 Oil
+    magnification: 60.0
+    numerical_aperture: 1.42
+    working_distance: 0.15 mm
+    immersion: oil
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  sources:
+  - id: laser_405
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 405 nm (Violet)
+    wavelength_nm: 405
+    power: ''
+    notes: ''
+    url: ''
+  - id: laser_445
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 445 nm (Blue)
+    wavelength_nm: 445
+    power: ''
+    notes: ''
+    url: ''
+  - id: laser_488
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 488 nm (Blue)
+    wavelength_nm: 488
+    power: ''
+    notes: ''
+    url: ''
+  - id: laser_561
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 561 nm (Yellow-Green)
+    wavelength_nm: 561
+    power: ''
+    notes: ''
+    url: ''
+  - id: laser_594
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 594 nm (Orange)
+    wavelength_nm: 594
+    power: ''
+    notes: ''
+    url: ''
+  - id: laser_640
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 640 nm (Red)
+    wavelength_nm: 640
+    power: ''
+    notes: ''
+    url: ''
+  - id: fluorescence_led
+    kind: led
+    role: excitation
+    manufacturer: ''
+    model: ''
+    notes: High-power LED fluorescence illumination (wiki); its light path is not documented.
+    url: ''
+  - id: transmitted_white_led
+    kind: led
+    role: transmitted_illumination
+    manufacturer: ''
+    model: ''
+    notes: White LED transmitted light (wiki).
+    url: ''
+  optical_path_elements:
+  - id: main_beam_splitter
+    name: Main beam splitter
+    stage_role: dichroic
+    element_type: turret
+    selection_mode: exclusive
+    notes: Positions as listed on the wiki; transmission spectra not stated.
+    positions:
+      Pos_1:
+        name: 405/488/561/640/730
+        component_type: multiband_dichroic
+      Pos_2:
+        name: 445/514/594/685
+        component_type: multiband_dichroic
+      Pos_3:
+        name: 405/488/594
+        component_type: multiband_dichroic
+      Pos_4:
+        name: 405-445/514/561
+        component_type: multiband_dichroic
+      Pos_5:
+        name: BS 90/10
+  endpoints: []
+light_paths:
+- id: confocal_point
+  route_type: confocal_point
+  imaging_modes:
+  - confocal_point
+  illumination_sequence:
+  - source_id: laser_405
+  - source_id: laser_445
+  - source_id: laser_488
+  - source_id: laser_561
+  - source_id: laser_594
+  - source_id: laser_640
+  - optical_path_element_id: main_beam_splitter
+  detection_sequence:
+  - optical_path_element_id: main_beam_splitter
+  - branches:
+      selection_mode: multiple
+      items:
+      - branch_id: to_silvir_1
+        label: To SilVIR detector 1
+        mode: selected
+        sequence:
+        - endpoint_id: silvir_1
+      - branch_id: to_silvir_2
+        label: To SilVIR detector 2
+        mode: selected
+        sequence:
+        - endpoint_id: silvir_2
+      - branch_id: to_silvir_3
+        label: To SilVIR detector 3
+        mode: selected
+        sequence:
+        - endpoint_id: silvir_3
+      - branch_id: to_silvir_4
+        label: To SilVIR detector 4
+        mode: selected
+        sequence:
+        - endpoint_id: silvir_4
+- id: transmitted_light
+  route_type: transmitted_light
+  contrast_methods:
+  - dic
+  illumination_sequence:
+  - source_id: transmitted_white_led
+  detection_sequence:
+  - endpoint_id: transmitted_detector

@@ -1,0 +1,167 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Widefield/Deltavision%20Ultra/
+#         (last modified 2026/10/16). The filter set is shown only as an image on the wiki.
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/spinning-disc-widefield-microscopes
+instrument:
+  display_name: GE Deltavision Ultra
+  instrument_id: scope-ge-deltavision-ultra
+  manufacturer: GE
+  model: DeltaVision Ultra
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room 2028,2
+  notes: >-
+    Customized Olympus IX-73 inverted microscope (wiki). helsinki.fi: widefield
+    microscope with motorized stage, autofocus and built-in deconvolution; equipped for
+    live imaging. Operating system CentOS 7 Linux. Output image names must not contain
+    slashes or white space. The fluorescence filter set is shown only as an image on the
+    wiki and the fluorescence source description is cut off ("Solid State"), so the
+    fluorescence path is recorded without its filters.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Widefield/Deltavision%20Ultra/
+capabilities:
+  imaging_modes:
+  - widefield_fluorescence
+  contrast_methods:
+  - transmitted_brightfield
+  readouts: []
+  workflows:
+  - live_cell_imaging
+  assay_operations: []
+  non_optical: []
+modules:
+- type: hardware_autofocus
+  manufacturer: ''
+  model: UltimateFocus
+  notes: Hardware autofocus using an infrared laser to keep the sample-objective distance constant. Image (contrast) based autofocus is also available in the software.
+  url: ''
+- type: motorized_stage
+  manufacturer: ''
+  model: ''
+  notes: Motorized xyz stage, travel range 106 mm x 70 mm x 7 mm.
+  url: ''
+software_status: unknown
+software: []
+hardware:
+  scanner:
+    type: none
+    notes: ''
+    url: ''
+  hardware_autofocus:
+    is_installed: true
+    type: infrared_reflection
+  stages:
+  - type: xy_motorized
+    manufacturer: ''
+    model: ''
+  detectors:
+  - id: pco_edge_42_ge
+    kind: scmos
+    manufacturer: PCO
+    model: pco.edge 4.2 ge
+    sensor_format_px: 2040 x 2040
+    notes: ''
+    url: ''
+  objectives:
+  - id: 4x_air
+    manufacturer: ''
+    model: 4x/0.15
+    magnification: 4.0
+    numerical_aperture: 0.15
+    immersion: air
+    correction: ''
+    is_installed: true
+    specialties: []
+    notes: Full designation not stated on the wiki.
+    url: ''
+  - id: 10x_air
+    manufacturer: ''
+    model: 10x/0.3
+    magnification: 10.0
+    numerical_aperture: 0.3
+    immersion: air
+    correction: ''
+    is_installed: true
+    specialties: []
+    notes: Full designation not stated on the wiki.
+    url: ''
+  - id: 20x_air
+    manufacturer: ''
+    model: 20x/0.45
+    magnification: 20.0
+    numerical_aperture: 0.45
+    immersion: air
+    correction: ''
+    is_installed: true
+    specialties: []
+    notes: Full designation not stated on the wiki.
+    url: ''
+  - id: 40x_air
+    manufacturer: ''
+    model: 40x/0.75
+    magnification: 40.0
+    numerical_aperture: 0.75
+    immersion: air
+    correction: ''
+    is_installed: true
+    specialties: []
+    notes: Full designation not stated on the wiki.
+    url: ''
+  - id: 60x_oil
+    manufacturer: ''
+    model: 60x/1.42 Oil
+    magnification: 60.0
+    numerical_aperture: 1.42
+    immersion: oil
+    correction: ''
+    is_installed: true
+    specialties: []
+    notes: Full designation not stated on the wiki.
+    url: ''
+  - id: 100x_oil
+    manufacturer: ''
+    model: 100x/1.4 Oil
+    magnification: 100.0
+    numerical_aperture: 1.4
+    immersion: oil
+    correction: ''
+    is_installed: true
+    specialties: []
+    notes: Full designation not stated on the wiki.
+    url: ''
+  sources:
+  - id: solid_state_fluorescence
+    name: Solid State illumination
+    kind: ''
+    manufacturer: ''
+    model: ''
+    role: excitation
+    notes: The wiki text reads only "Solid State" and is cut off; type, wavelengths and power not stated.
+    url: ''
+  - id: transmitted_white_led
+    kind: led
+    manufacturer: ''
+    model: ''
+    role: transmitted_illumination
+    notes: White light LED for transmitted light imaging (wiki).
+    url: ''
+  optical_path_elements: []
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes:
+  - widefield_fluorescence
+  illumination_sequence:
+  - source_id: solid_state_fluorescence
+  detection_sequence:
+  - endpoint_id: pco_edge_42_ge
+- id: transmitted_light
+  route_type: transmitted_light
+  contrast_methods:
+  - transmitted_brightfield
+  illumination_sequence:
+  - source_id: transmitted_white_led
+  detection_sequence:
+  - endpoint_id: pco_edge_42_ge

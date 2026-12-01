@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "default_rights_status": "copyrighted",
+    "default_reuse": "permission_required",
+    "default_notice": "Copyright holder not recorded",
+    "note": "The site build enumerates every shipped image. Do not infer a photographer or copyright holder from filenames, instrument names, repository ownership, or EXIF data. When known, record a person-specific notice such as © Person Name. Missing attribution does not grant reuse permission."
+  },
+  "images": [
+    {
+      "path": "assets/images/scope-aurox-clarity-leica.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/spinning-disc-widefield-microscopes",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/uncropped_image/s3/media-image/aurox%20old%20%281%29.jpg.webp?itok=OWefZmbz), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-aurox-clarity-zeiss.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/spinning-disc-widefield-microscopes",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/uncropped_image/s3/media-image/aurox%20new%20%281%29.jpg.webp?itok=wefJZaNm), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-floid.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/spinning-disc-widefield-microscopes",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/s3fs-public/migrated-generic-group-long-pages/body-images/71003-floid.jpg), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-ge-deltavision-ultra.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/spinning-disc-widefield-microscopes",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/s3fs-public/migrated-generic-group-long-pages/body-images/152639-ultra.jpg), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-leica-dm6000b.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/spinning-disc-widefield-microscopes",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/s3fs-public/migrated-generic-group-long-pages/body-images/221511-dm6000.jpg), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-leica-stellaris-8-falcon.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/confocal-microscopes",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/s3fs-public/migrated-generic-group-long-pages/body-images/179683-img_20200907_090829.jpg), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-leica-tcs-sp8-sted-3x.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/super-resolution-microscopes",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/s3fs-public/migrated-generic-group-long-pages/body-images/152644-sp8_sted.jpg), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-leica-tcs-sp8-upright.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/confocal-microscopes",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/s3fs-public/migrated-generic-group-long-pages/body-images/179497-img_20200907_085253.jpg), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-molecular-devices-micro.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/high-content-screening",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/s3fs-public/migrated-generic-group-long-pages/body-images/106877-img_8856_edit.jpg), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-olympus-fv4000.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/confocal-microscopes",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/16_10_xl_2x/s3/media-image/fv4000.PNG.webp?itok=cBIGFua4), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-oni-nanoimager-s.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/super-resolution-microscopes",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/s3fs-public/migrated-generic-group-long-pages/body-images/172935-oni_medium.jpg), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-zeiss-celldiscoverer-7.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/high-content-screening",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/16_10_xl_2x/s3/media-image/CD7%20fulll.jpg.webp?itok=Mx_oUBoh), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-zeiss-lsm-990-lf4d.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/confocal-microscopes",
+      "note": "Instrument photo from the LMU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/16_10_xl_2x/s3/media-image/lsm990.jpg.webp?itok=QiEug9TL), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    }
+  ]
+}

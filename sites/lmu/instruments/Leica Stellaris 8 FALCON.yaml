@@ -1,0 +1,256 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Point%20scanning%20confocal/Leica%20Stellaris%208%20FALCON/
+#         (last modified 2026/05/26). Not linked from the wiki Microscopes list; linked from helsinki.fi.
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/confocal-microscopes
+instrument:
+  display_name: Leica Stellaris 8 FALCON
+  instrument_id: scope-leica-stellaris-8-falcon
+  manufacturer: Leica Microsystems
+  model: STELLARIS 8 FALCON
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room 2027
+  notes: >-
+    Fully motorized inverted Leica DMI8 stand. FALCON fast FLIM, tau-gating, TauSense,
+    Dynamic Signal Enhancement and Lightning modules. HyD X and HyD R detectors are not
+    tolerant to over-exposure and may be permanently damaged; HyD S detectors are tolerant
+    and may be used for coverslip correction and other reflected-light imaging. Motorised
+    DIC for the 63x water objective (IC Prism E, IC Condenser Prism K10); the
+    transmitted-light source and path are not documented. Training is split into four
+    modules of 2-3 hours.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Point%20scanning%20confocal/Leica%20Stellaris%208%20FALCON/
+capabilities:
+  imaging_modes:
+  - confocal_point
+  contrast_methods: []
+  readouts:
+  - flim
+  - fret
+  workflows:
+  - live_cell_imaging
+  assay_operations: []
+  non_optical: []
+modules:
+- type: aobs
+  manufacturer: Leica Microsystems
+  model: Acousto Optical Beam Splitter (AOBS)
+  notes: ''
+  url: ''
+- type: flim
+  manufacturer: Leica Microsystems
+  model: FALCON
+  notes: FLIM/FRET module.
+  url: ''
+- type: hardware_autofocus
+  manufacturer: Leica Microsystems
+  model: Adaptive Focus Control (AFC)
+  notes: ''
+  url: ''
+- type: incubation
+  manufacturer: Okolab
+  model: Cage incubation system
+  notes: Including CO2 unit with active humidity controller (wiki).
+  url: ''
+- type: motorized_stage
+  manufacturer: ''
+  model: ''
+  notes: Motorized xy-stage.
+  url: ''
+software_status: documented
+software:
+- role: acquisition
+  name: Leica LAS X
+  version: 4.9.2
+  developer: Leica Microsystems
+  notes: >-
+    Wiki version history: 4.0.2 (18.9.2020), 4.1.1 (17.11.2020), 4.3.0 (6.8.2021),
+    4.4.0 (22.11.21), 4.5.0 (18.7.22), 4.6.0 (22.8.23), 4.7.0 (15.1.2024),
+    4.8.0 (17.12.2024), 4.8.1 (31.1.2025), 4.8.2 (23.9.2025), 4.9.0 (17.11.2025),
+    4.9.2 (26.5.2026).
+  url: ''
+hardware:
+  scanner:
+    type: tandem
+    line_rate_hz: 8000
+    notes: FOV scanner and Resonant 8 kHz Tandem Scanner (wiki).
+    url: ''
+  hardware_autofocus:
+    is_installed: true
+    type: ''
+  environment:
+    co2_control: true
+    humidity_control: true
+    notes: Okolab cage incubation system including CO2 unit with active humidity controller.
+  stages:
+  - type: xy_motorized
+    manufacturer: ''
+    model: ''
+  - type: other
+    manufacturer: Leica Microsystems
+    model: SuperZ galvanometric stage
+  detectors:
+  - id: hyd_s_pos_1
+    kind: hyd
+    manufacturer: Leica Microsystems
+    model: HyD S
+    notes: Position 1. Most sensitive at 410-560 nm; tolerant to over-exposure.
+    url: ''
+  - id: hyd_x_pos_2
+    kind: hyd
+    manufacturer: Leica Microsystems
+    model: HyD X
+    notes: Position 2. Most sensitive at 560-740 nm; NOT tolerant to over-exposure. Optimized for FLIM.
+    url: ''
+  - id: hyd_s_pos_3
+    kind: hyd
+    manufacturer: Leica Microsystems
+    model: HyD S
+    notes: Position 3. Most sensitive at 410-560 nm; tolerant to over-exposure.
+    url: ''
+  - id: hyd_x_pos_4
+    kind: hyd
+    manufacturer: Leica Microsystems
+    model: HyD X
+    notes: Position 4. Most sensitive at 560-740 nm; NOT tolerant to over-exposure. Optimized for FLIM.
+    url: ''
+  - id: hyd_r_pos_5
+    kind: hyd
+    manufacturer: Leica Microsystems
+    model: HyD R
+    notes: Position 5. Most sensitive above 740 nm; NOT tolerant to over-exposure. Optimized for FLIM.
+    url: ''
+  - id: transmitted_pmt
+    kind: pmt
+    manufacturer: Leica Microsystems
+    model: Transmitted-light PMT
+    notes: Transmitted-light source and path not documented.
+    url: ''
+  objectives:
+  - id: 10x_air
+    manufacturer: Leica Microsystems
+    model: HC PL APO 10x/0.40 CS2
+    magnification: 10.0
+    numerical_aperture: 0.4
+    working_distance: 2.56 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 20x_air
+    manufacturer: Leica Microsystems
+    model: HC PL APO 20x/0.75 CS2
+    magnification: 20.0
+    numerical_aperture: 0.75
+    working_distance: 0.62 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 40x_glycerol
+    manufacturer: Leica Microsystems
+    model: HC PL APO 40x/1.25 motCORR
+    magnification: 40.0
+    numerical_aperture: 1.25
+    working_distance: 0.35 mm
+    immersion: glycerol
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - correction_collar
+    notes: Motorized correction collar for coverslip thickness correction.
+    url: ''
+  - id: 63x_water
+    manufacturer: Leica Microsystems
+    model: HC PL APO 63x/1.20 W motCORR CS2
+    magnification: 63.0
+    numerical_aperture: 1.2
+    working_distance: 0.30 mm
+    immersion: water
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - correction_collar
+    - dic
+    notes: Motorized correction collar; motorised DIC available for this objective.
+    url: ''
+  sources:
+  - id: white_light_laser
+    kind: white_light_laser
+    role: excitation
+    manufacturer: Leica Microsystems
+    model: White Light Laser STELLARIS 8
+    tunable_min_nm: 440
+    tunable_max_nm: 790
+    power: ''
+    notes: ''
+    url: ''
+  - id: laser_405
+    kind: laser
+    technology: diode
+    role: excitation
+    manufacturer: ''
+    model: 405 nm diode (UV)
+    wavelength_nm: 405
+    power: 50 mW
+    notes: ''
+    url: ''
+  optical_path_elements:
+  - id: aobs
+    name: Acousto Optical Beam Splitter
+    display_label: AOBS
+    stage_role: dichroic
+    element_type: splitter
+    selection_mode: multiple
+    supported_branch_modes:
+    - transmitted
+    - reflected
+    notes: ''
+  endpoints: []
+light_paths:
+- id: confocal_point
+  route_type: confocal_point
+  imaging_modes:
+  - confocal_point
+  readouts:
+  - flim
+  - fret
+  illumination_sequence:
+  - source_id: white_light_laser
+  - source_id: laser_405
+  - optical_path_element_id: aobs
+  detection_sequence:
+  - optical_path_element_id: aobs
+  - branches:
+      selection_mode: multiple
+      items:
+      - branch_id: to_hyd_s_pos_1
+        label: To HyD S (position 1)
+        mode: selected
+        sequence:
+        - endpoint_id: hyd_s_pos_1
+      - branch_id: to_hyd_x_pos_2
+        label: To HyD X (position 2)
+        mode: selected
+        sequence:
+        - endpoint_id: hyd_x_pos_2
+      - branch_id: to_hyd_s_pos_3
+        label: To HyD S (position 3)
+        mode: selected
+        sequence:
+        - endpoint_id: hyd_s_pos_3
+      - branch_id: to_hyd_x_pos_4
+        label: To HyD X (position 4)
+        mode: selected
+        sequence:
+        - endpoint_id: hyd_x_pos_4
+      - branch_id: to_hyd_r_pos_5
+        label: To HyD R (position 5)
+        mode: selected
+        sequence:
+        - endpoint_id: hyd_r_pos_5
