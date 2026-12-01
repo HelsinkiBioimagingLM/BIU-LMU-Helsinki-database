@@ -37,7 +37,9 @@ env:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest became 26.04, where Playwright 1.57 (requirements-test.txt)
+    # cannot install Chromium. Move on when Playwright is upgraded.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
