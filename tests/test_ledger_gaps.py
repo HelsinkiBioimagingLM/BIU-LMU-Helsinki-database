@@ -164,3 +164,14 @@ def test_the_fluorescence_classification_has_one_source_of_truth():
         "stage_role": fact[1],
         "positions": {"Pos_1": {"component_type": fact[0]}},
     })
+
+
+def test_record_count_follows_the_site_root(tmp_path):
+    """With --root, the header counts the site's records, not the repository's."""
+    import shutil
+    from pathlib import Path
+
+    fixture = Path(__file__).resolve().parent / "fixtures" / "example_facility" / "instruments"
+    shutil.copytree(fixture, tmp_path / "instruments")
+    text = render(collect_gaps(tmp_path), tmp_path)
+    assert "across 2 records." in text

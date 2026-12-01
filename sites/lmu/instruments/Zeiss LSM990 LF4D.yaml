@@ -1,0 +1,407 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Point%20scanning%20confocal/Zeiss%20LSM990%20LF4D/
+#         (last modified 2026/10/30)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/confocal-microscopes
+instrument:
+  display_name: Zeiss LSM990 LF4D
+  instrument_id: scope-zeiss-lsm-990-lf4d
+  manufacturer: Zeiss
+  model: LSM 990
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: ''
+  ocular_availability: unknown
+  location: Room 2018a
+  notes: >-
+    Axio Observer 7 stand with AI Sample Finder. Lightfield 4D: up to 80 volumes/s (single
+    colour channel), z-range 110 um (40x) to 1723 um (10x), max xy resolution ~2 um and
+    max z ~2.8 um (40x), spectral excitation 385-740 nm, emission 450-800 nm. Airyscan 2:
+    32 concentric GaAsP elements, up to 47 fps at 512x512. Dynamics Profiler: FCS with the
+    32-channel Airy detector, up to 10 sequential spots. The Viluma 7 LED source, the
+    widefield filter sets, the Lightfield 4D camera and the transmitted-light PMT are
+    listed, but which source/filters feed which detector is not documented, so they are
+    not modelled as light paths yet. Equipped for live imaging (helsinki.fi).
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Point%20scanning%20confocal/Zeiss%20LSM990%20LF4D/
+capabilities:
+  imaging_modes:
+  - confocal_point
+  - ism
+  contrast_methods: []
+  readouts:
+  - spectral_imaging
+  - fcs
+  workflows:
+  - live_cell_imaging
+  assay_operations: []
+  non_optical: []
+modules:
+- type: airyscan
+  manufacturer: Zeiss
+  model: Airyscan 2
+  notes: 32 concentric GaAsP elements; up to 47 fps at 512x512.
+  url: ''
+- type: fcs
+  manufacturer: Zeiss
+  model: Dynamics Profiler
+  notes: FCS using the 32-channel Airy detector; up to 10 sequential measurement spots.
+  url: ''
+- type: incubation
+  manufacturer: ''
+  model: XLmulti S2 DARK Standard
+  notes: Temperature and CO2 control (wiki).
+  url: ''
+- type: motorized_stage
+  manufacturer: ''
+  model: ''
+  notes: Motorized XYZ; travel 130 mm x 100 mm; max speed 25 mm/s; resolution 0.1 um; reproducibility +/-1 um; absolute accuracy +/-5 um.
+  url: ''
+- type: piezo_z_stage
+  manufacturer: ''
+  model: ''
+  notes: Z-piezo, 500 um travel.
+  url: ''
+software_status: unknown
+software: []
+hardware:
+  scanner:
+    type: ''
+    notes: Scanner type not stated on the wiki.
+    url: ''
+  environment:
+    temperature_control: true
+    co2_control: true
+    notes: XLmulti S2 DARK Standard incubator.
+  stages:
+  - type: xy_motorized
+    manufacturer: ''
+    model: ''
+    step_size_um: 0.1
+  - type: z_piezo
+    manufacturer: ''
+    model: ''
+  detectors:
+  - id: spectral_gaasp_32
+    kind: gaasp_pmt
+    manufacturer: Zeiss
+    model: 32-channel GaAsP PMT spectral detector
+    notes: ''
+    url: ''
+  - id: ma_pmt_2ch
+    kind: pmt
+    manufacturer: Zeiss
+    model: 2-channel MA-PMT
+    notes: Two multialkali PMT channels alongside the 32-channel GaAsP array (wiki).
+    url: ''
+  - id: airyscan_2
+    kind: gaasp_pmt
+    manufacturer: Zeiss
+    model: Airyscan 2
+    notes: 32 concentric GaAsP elements.
+    url: ''
+  - id: transmitted_pmt
+    kind: pmt
+    manufacturer: Zeiss
+    model: Transmitted-light PMT
+    notes: Transmitted-light source and path not documented.
+    url: ''
+  - id: lightfield_4d_camera
+    kind: ''
+    manufacturer: ''
+    model: Camera with microlenses for Lightfield 4D
+    notes: Camera make, model and type not stated.
+    url: ''
+  objectives:
+  - id: 2_5x_air
+    manufacturer: Zeiss
+    model: EC Plan-Neofluar 2.5x/0.085
+    magnification: 2.5
+    numerical_aperture: 0.085
+    working_distance: 8.8 mm
+    immersion: air
+    correction: plan_fluorite
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 10x_air
+    manufacturer: Zeiss
+    model: EC Plan-Neofluar 10x/0.30
+    magnification: 10.0
+    numerical_aperture: 0.3
+    working_distance: 5.2 mm
+    immersion: air
+    correction: plan_fluorite
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 25x_multi
+    manufacturer: Zeiss
+    model: LD LCI Plan-Apochromat 25x/0.8 Imm Corr DIC M27
+    magnification: 25.0
+    numerical_aperture: 0.8
+    working_distance: 0.57 mm
+    immersion: multi
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - multi_immersion
+    - correction_collar
+    - dic
+    notes: Water, silicone oil, glycerine or oil immersion; cover glass 0-0.17 mm; FWD 0.57 mm at 0.17 mm cover glass.
+    url: ''
+  - id: 40x_multi
+    manufacturer: Zeiss
+    model: LD LCI Plan-Apochromat 40x/1.2 Imm Corr DIC FCS M27
+    magnification: 40.0
+    numerical_aperture: 1.2
+    working_distance: 0.41 mm
+    immersion: multi
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - multi_immersion
+    - correction_collar
+    - dic
+    notes: Water, silicone oil or glycerine immersion with automated water immersion; cover glass 0.15-0.19 mm; FWD 0.41 mm at 0.17 mm cover glass.
+    url: ''
+  - id: 63x_oil
+    manufacturer: Zeiss
+    model: C Plan-Apochromat 63x/1.4 Oil DIC
+    magnification: 63.0
+    numerical_aperture: 1.4
+    working_distance: 0.14 mm
+    immersion: oil
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - dic
+    notes: ''
+    url: ''
+  sources:
+  - id: laser_405
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 405 nm
+    wavelength_nm: 405
+    power: 14 mW
+    notes: Typical laser power ex fiber (wiki).
+    url: ''
+  - id: laser_445
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 445 nm
+    wavelength_nm: 445
+    power: 7.5 mW
+    notes: Typical laser power ex fiber (wiki).
+    url: ''
+  - id: laser_488
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 488 nm
+    wavelength_nm: 488
+    power: 10 mW
+    notes: Typical laser power ex fiber (wiki).
+    url: ''
+  - id: laser_514
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 514 nm
+    wavelength_nm: 514
+    power: 10 mW
+    notes: Typical laser power ex fiber (wiki).
+    url: ''
+  - id: laser_561
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 561 nm
+    wavelength_nm: 561
+    power: 10 mW
+    notes: Typical laser power ex fiber (wiki).
+    url: ''
+  - id: laser_639
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 639 nm
+    wavelength_nm: 639
+    power: 7.5 mW
+    notes: Typical laser power ex fiber (wiki).
+    url: ''
+  - id: viluma_uv_385
+    name: Viluma 7 UV
+    kind: led
+    role: excitation
+    manufacturer: Zeiss
+    model: Viluma 7
+    wavelength_nm: 385
+    width_nm: 30
+    notes: Path not documented.
+    url: ''
+  - id: viluma_violet_423
+    name: Viluma 7 Violet
+    kind: led
+    role: excitation
+    manufacturer: Zeiss
+    model: Viluma 7
+    wavelength_nm: 423
+    width_nm: 44
+    notes: Path not documented.
+    url: ''
+  - id: viluma_blue_469
+    name: Viluma 7 Blue
+    kind: led
+    role: excitation
+    manufacturer: Zeiss
+    model: Viluma 7
+    wavelength_nm: 469
+    width_nm: 38
+    notes: Path not documented.
+    url: ''
+  - id: viluma_green_555
+    name: Viluma 7 Green
+    kind: led
+    role: excitation
+    manufacturer: Zeiss
+    model: Viluma 7
+    wavelength_nm: 555
+    width_nm: 30
+    notes: Path not documented.
+    url: ''
+  - id: viluma_yellow_591
+    name: Viluma 7 Yellow
+    kind: led
+    role: excitation
+    manufacturer: Zeiss
+    model: Viluma 7
+    wavelength_nm: 591
+    width_nm: 27
+    notes: Path not documented.
+    url: ''
+  - id: viluma_red_631
+    name: Viluma 7 Red
+    kind: led
+    role: excitation
+    manufacturer: Zeiss
+    model: Viluma 7
+    wavelength_nm: 631
+    width_nm: 33
+    notes: Path not documented.
+    url: ''
+  - id: viluma_far_red_735
+    name: Viluma 7 Far Red
+    kind: led
+    role: excitation
+    manufacturer: Zeiss
+    model: Viluma 7
+    wavelength_nm: 735
+    width_nm: 40
+    notes: Path not documented.
+    url: ''
+  optical_path_elements:
+  - id: detection_splitting
+    name: Emission routing to detectors (not documented)
+    stage_role: splitter
+    element_type: splitter
+    selection_mode: multiple
+    supported_branch_modes:
+    - selected
+    notes: >-
+      Stands for the main beam splitter and emission optics that route light to the
+      confocal detectors. The wiki does not list them; this element records the fork,
+      not a known component.
+  - id: widefield_filter_sets
+    name: Widefield filter sets
+    stage_role: cube
+    element_type: turret
+    selection_mode: exclusive
+    notes: Filter sets as listed on the wiki. Not yet placed on a light path.
+    positions:
+      Pos_1:
+        name: 91 HE LED (E)
+        component_type: filter_cube
+        notes: CFP, YFP, mCherry. Excitation 430, 508, 590 nm (LED-defined).
+        dichroic:
+          component_type: multiband_dichroic
+          cutoffs_nm: [450, 538, 610]
+        emission_filter:
+          component_type: multiband_bandpass
+          bands:
+          - {center_nm: 467, width_nm: 24}
+          - {center_nm: 555, width_nm: 25}
+          - {center_nm: 687, width_nm: 145}
+      Pos_2:
+        name: 112 HE LED (E)
+        component_type: filter_cube
+        notes: DAPI, FITC, DsRed, Cy5, Cy7. Excitation 385, 475, 555, 630, 735 nm (LED-defined).
+        dichroic:
+          component_type: multiband_dichroic
+          cutoffs_nm: [405, 493, 575, 654, 761]
+        emission_filter:
+          component_type: multiband_bandpass
+          bands:
+          - {center_nm: 425, width_nm: 30}
+          - {center_nm: 514, width_nm: 31}
+          - {center_nm: 592, width_nm: 25}
+          - {center_nm: 681, width_nm: 45}
+          - {center_nm: 785, width_nm: 38}
+      Pos_3:
+        name: 38 HE eGFP Shift-Free (E)
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 470, width_nm: 40}
+        dichroic: {component_type: dichroic, cut_on_nm: 495}
+        emission_filter: {component_type: bandpass, center_nm: 525, width_nm: 50}
+      Pos_4:
+        name: 43 HE Cy3 Shift-Free (E)
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 550, width_nm: 25}
+        dichroic: {component_type: dichroic, cut_on_nm: 570}
+        emission_filter: {component_type: bandpass, center_nm: 605, width_nm: 70}
+      Pos_5:
+        name: 50 Cy5 Shift-Free (E)
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 640, width_nm: 30}
+        dichroic: {component_type: dichroic, cut_on_nm: 660}
+        emission_filter: {component_type: bandpass, center_nm: 690, width_nm: 50}
+  endpoints: []
+light_paths:
+- id: confocal_point
+  route_type: confocal_point
+  imaging_modes:
+  - confocal_point
+  - ism
+  readouts:
+  - spectral_imaging
+  - fcs
+  illumination_sequence:
+  - source_id: laser_405
+  - source_id: laser_445
+  - source_id: laser_488
+  - source_id: laser_514
+  - source_id: laser_561
+  - source_id: laser_639
+  detection_sequence:
+  - optical_path_element_id: detection_splitting
+  - branches:
+      selection_mode: multiple
+      items:
+      - branch_id: to_spectral_gaasp
+        label: To 32-channel GaAsP spectral detector
+        mode: selected
+        sequence:
+        - endpoint_id: spectral_gaasp_32
+      - branch_id: to_ma_pmt
+        label: To 2-channel MA-PMT
+        mode: selected
+        sequence:
+        - endpoint_id: ma_pmt_2ch
+      - branch_id: to_airyscan
+        label: To Airyscan 2
+        mode: selected
+        sequence:
+        - endpoint_id: airyscan_2

@@ -1,0 +1,79 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Confocal%20microscopy/#HLeicaTCSSP8X
+#         (page last modified 2026/11/25)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/confocal-and-multiphoton-microscopes
+instrument:
+  display_name: Leica TCS SP8 X
+  instrument_id: scope-leica-tcs-sp8-x
+  manufacturer: Leica Microsystems
+  model: TCS SP8 X
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room A123b
+  notes: >-
+    Motorized Leica inverted microscope (stand model not stated) with tunable white light
+    laser, two HyD and two PMT detectors, and a full-enclosure temperature-controlled
+    environmental chamber. Do not image while the chamber temperature is changing; keep it
+    at 37 °C or room temperature for the whole day; the first reservation of the day sets
+    the temperature. helsinki.fi also lists HyVolution automated deconvolution and the
+    Matrix module for high-content screening. The transmitted-light source is not
+    documented.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Confocal%20microscopy/#HLeicaTCSSP8X
+capabilities:
+  imaging_modes: [confocal_point]
+  contrast_methods: []
+  readouts: []
+  workflows: [live_cell_imaging]
+  assay_operations: []
+  non_optical: []
+modules:
+- {type: environmental_enclosure, manufacturer: '', model: '', notes: Full-enclosure temperature-controlled environmental chamber., url: ''}
+software_status: unknown
+software: []
+hardware:
+  scanner: {type: '', notes: Scanner type not stated on the wiki., url: ''}
+  environment:
+    temperature_control: true
+    notes: Full-enclosure chamber; kept at 37 °C or room temperature for the whole day.
+  detectors:
+  - {id: hyd_1, kind: hyd, manufacturer: Leica Microsystems, model: HyD, notes: One of two HyD detectors., url: ''}
+  - {id: hyd_2, kind: hyd, manufacturer: Leica Microsystems, model: HyD, notes: One of two HyD detectors., url: ''}
+  - {id: pmt_1, kind: pmt, manufacturer: Leica Microsystems, model: PMT, notes: One of two PMTs., url: ''}
+  - {id: pmt_2, kind: pmt, manufacturer: Leica Microsystems, model: PMT, notes: One of two PMTs., url: ''}
+  - {id: transmitted_pmt, kind: pmt, manufacturer: Leica Microsystems, model: T-PMT transmitted-light detector, notes: Transmitted-light source and path not documented., url: ''}
+  objectives:
+  - {id: 10x_air, manufacturer: Leica Microsystems, model: HC PL APO 10x/0.40 CS2, magnification: 10.0, numerical_aperture: 0.4, working_distance: 2.74 mm, immersion: air, correction: plan_apochromat, is_installed: true, specialties: [], notes: Cover glass 0.17 mm., url: ''}
+  - {id: 20x_air, manufacturer: Leica Microsystems, model: HC PL APO 20x/0.75 CS2, magnification: 20.0, numerical_aperture: 0.75, working_distance: 0.62 mm, immersion: air, correction: plan_apochromat, is_installed: true, specialties: [], notes: Cover glass 0.17 mm., url: ''}
+  - {id: 40x_oil, manufacturer: Leica Microsystems, model: HC PL APO 40x/1.30 CS2 Oil, magnification: 40.0, numerical_aperture: 1.3, working_distance: 0.24 mm, immersion: oil, correction: plan_apochromat, is_installed: true, specialties: [], notes: Cover glass 0.17 mm., url: ''}
+  - {id: 63x_oil, manufacturer: Leica Microsystems, model: HC PL APO 63x/1.40 CS2 Oil, magnification: 63.0, numerical_aperture: 1.4, working_distance: 0.14 mm, immersion: oil, correction: plan_apochromat, is_installed: true, specialties: [], notes: Cover glass 0.17 mm., url: ''}
+  - {id: 63x_water, manufacturer: Leica Microsystems, model: HC PL APO 63x/1.20 CS2 W, magnification: 63.0, numerical_aperture: 1.2, working_distance: 0.30 mm, immersion: water, correction: plan_apochromat, is_installed: true, specialties: [], notes: Cover glass 0.14-0.18 mm., url: ''}
+  sources:
+  - {id: laser_405, kind: laser, technology: diode, role: excitation, manufacturer: '', model: 405 nm diode, wavelength_nm: 405, power: '', notes: '', url: ''}
+  - {id: white_light_laser, kind: white_light_laser, technology: supercontinuum, role: excitation, manufacturer: Leica Microsystems, model: Supercontinuum white light laser, tunable_min_nm: 470, tunable_max_nm: 670, simultaneous_lines_max: 8, power: '', notes: Freely tunable 470-670 nm, up to 8 simultaneous lines (wiki)., url: ''}
+  optical_path_elements:
+  - id: detection_splitting
+    name: Emission routing to detectors (not documented)
+    stage_role: splitter
+    element_type: splitter
+    selection_mode: multiple
+    supported_branch_modes: [selected]
+    notes: The wiki lists no beam splitter or emission optics; this element records the fork, not a known component.
+  endpoints: []
+light_paths:
+- id: confocal_point
+  route_type: confocal_point
+  imaging_modes: [confocal_point]
+  illumination_sequence:
+  - source_id: laser_405
+  - source_id: white_light_laser
+  detection_sequence:
+  - optical_path_element_id: detection_splitting
+  - branches:
+      selection_mode: multiple
+      items:
+      - {branch_id: to_hyd_1, label: To HyD 1, mode: selected, sequence: [{endpoint_id: hyd_1}]}
+      - {branch_id: to_hyd_2, label: To HyD 2, mode: selected, sequence: [{endpoint_id: hyd_2}]}
+      - {branch_id: to_pmt_1, label: To PMT 1, mode: selected, sequence: [{endpoint_id: pmt_1}]}
+      - {branch_id: to_pmt_2, label: To PMT 2, mode: selected, sequence: [{endpoint_id: pmt_2}]}

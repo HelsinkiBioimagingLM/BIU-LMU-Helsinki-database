@@ -49,6 +49,7 @@ from scripts.dashboard.objective_catalogue import (
 from scripts.display_labels import resolve_vocab_section_title
 from scripts.validate import Vocabulary, load_policy, print_validation_report, validate_event_ledgers
 from scripts.validation.vocabulary import build_repository_vocabulary
+from scripts.site_root import CODE_ROOT, SHARED_ASSET_DIRS, SHARED_ASSET_IMAGES, is_repository_root
 
 from scripts.dashboard.instrument_view import build_instrument_mega_dto, vocab_label
 from scripts.dashboard.llm_export import build_llm_inventory_payload
@@ -485,8 +486,13 @@ def build_mkdocs_config(
     branding: dict[str, Any],
     instruments: list[dict[str, Any]],
     retired_instruments: list[dict[str, Any]],
+    theme_custom_dir: str = "overrides",
 ) -> dict[str, Any]:
-    """Build mkdocs.yml content."""
+    """Build mkdocs.yml content.
+
+    `theme_custom_dir` is relative to the written mkdocs.yml, so a site root
+    below the repository points back at the shared theme overrides.
+    """
     site_url = os.getenv("MKDOCS_SITE_URL", str(facility.get("public_site_url", "")))
     theme_colors = _build_theme_colors(branding)
 
@@ -501,7 +507,7 @@ def build_mkdocs_config(
         "docs_dir": "dashboard_docs",
         "theme": {
             "name": "material",
-            "custom_dir": "overrides",
+            "custom_dir": theme_custom_dir,
             "features": [
                 "navigation.tabs",
                 "navigation.sections",
@@ -626,7 +632,11 @@ def render_site(
     repo_root: Path | None = None,
 ) -> int:
     """Render the complete dashboard site and return a process-style exit code."""
-    repo_root = repo_root or Path.cwd()
+    # Loaders read the site's records relative to the working directory; the
+    # CLI's --root changes directory before calling this.
+    repo_root = (repo_root or Path.cwd()).resolve()
+    if repo_root != Path.cwd().resolve():
+        raise ValueError("render_site: repo_root must be the working directory (use --root).")
     facility_cfg = load_facility_config(repo_root)
     facility = facility_cfg.get("facility", {}) if isinstance(facility_cfg.get("facility"), dict) else {}
     branding = facility_cfg.get("branding", {}) if isinstance(facility_cfg.get("branding"), dict) else {}
@@ -645,7 +655,9 @@ def render_site(
     (docs_root / "instruments").mkdir(parents=True, exist_ok=True)
     (docs_root / "events").mkdir(parents=True, exist_ok=True)
 
-    vocabularies = load_vocabularies(repo_root / "vocab")
+    vocabularies = load_vocabularies(
+        repo_root / "vocab" if (repo_root / "vocab").is_dir() else CODE_ROOT / "vocab"
+    )
     vocab_json_path = docs_root / "assets" / "vocabularies.json"
     vocab_json_path.parent.mkdir(parents=True, exist_ok=True)
     vocab_json_path.write_text(json.dumps(vocabularies, indent=2), encoding="utf-8")
@@ -702,6 +714,18 @@ def render_site(
     )
 
     assets_root = repo_root / "assets"
+    if not is_repository_root(repo_root):
+        # A site below the repository gets the shared runtime assets and generic
+        # glyphs first; its own assets (photos, logo, image rights) overlay them.
+        # Other sites' instrument photos are never shared.
+        shared_assets = CODE_ROOT / "assets"
+        for name in SHARED_ASSET_DIRS:
+            if (shared_assets / name).is_dir():
+                shutil.copytree(shared_assets / name, docs_root / "assets" / name, dirs_exist_ok=True)
+        (docs_root / "assets" / "images").mkdir(parents=True, exist_ok=True)
+        for name in SHARED_ASSET_IMAGES:
+            if (shared_assets / "images" / name).is_file():
+                shutil.copy2(shared_assets / "images" / name, docs_root / "assets" / "images" / name)
     if assets_root.exists():
         shutil.copytree(assets_root, docs_root / "assets", dirs_exist_ok=True)
 
@@ -728,7 +752,9 @@ def render_site(
         if isinstance(row, dict) and row.get("path")
     }
     image_rows: list[dict[str, Any]] = []
-    source_images_root = assets_root / "images"
+    # Rows cover every image actually published, including shared glyphs a
+    # site root inherits from the repository.
+    source_images_root = docs_root / "assets" / "images"
     if source_images_root.exists():
         image_suffixes = {".jpg", ".jpeg", ".png", ".webp", ".svg", ".gif", ".avif"}
         for image_path in sorted(
@@ -1217,6 +1243,12 @@ def render_site(
         branding=branding,
         instruments=instruments,
         retired_instruments=retired_instruments,
+        theme_custom_dir=Path(
+            os.path.relpath(
+                repo_root / "overrides" if (repo_root / "overrides").is_dir() else CODE_ROOT / "overrides",
+                repo_root,
+            )
+        ).as_posix(),
     )
     (repo_root / "mkdocs.yml").write_text(
         yaml.safe_dump(mkdocs_config, sort_keys=False, allow_unicode=True),

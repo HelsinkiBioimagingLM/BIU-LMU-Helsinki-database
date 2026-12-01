@@ -1,0 +1,260 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/High%20content%20screening/Zeiss%20Celldiscoverer%207/
+#         (last modified 2026/10/26)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/high-content-screening
+instrument:
+  display_name: Zeiss Celldiscoverer 7
+  instrument_id: scope-zeiss-celldiscoverer-7
+  manufacturer: Zeiss
+  model: Celldiscoverer 7
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: ''
+  ocular_availability: unknown
+  location: Room 2037b
+  notes: >-
+    Widefield fluorescence plus LSM 900 confocal with Airyscan 2 detector (helsinki.fi).
+    Objectives combine with a 0.5x, 1x or 2x magnification changer (effective
+    magnification/NA table on the wiki). Lasers are directly modulated, dynamic range
+    500:1. The transmitted-light IR-LED illuminator is listed but its contrast method and
+    path are not documented. Filter-set compatibility: 91 HE and 92 HE detect Cy5 in the
+    broad 688/145 nm emission channel. FPbase https://www.fpbase.org/microscope/2TkvcQLFpXUtXCXbnkscx4/
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/High%20content%20screening/Zeiss%20Celldiscoverer%207/
+capabilities:
+  imaging_modes:
+  - widefield_fluorescence
+  - confocal_point
+  - ism
+  contrast_methods: []
+  readouts: []
+  workflows:
+  - high_content_screening
+  assay_operations: []
+  non_optical: []
+modules:
+- type: airyscan
+  manufacturer: Zeiss
+  model: LSM 900 Airyscan 2
+  notes: Listed on the wiki as "LSM 900 Airyscan 2 type 63x".
+  url: ''
+software_status: documented
+software:
+- role: acquisition
+  name: Zeiss ZEN
+  version: '3.14'
+  developer: Zeiss
+  notes: Wiki lists ZEN 3.10 (14.6.2024), 3.13 (21.1.2026) and 3.14 (9.9.2026).
+  url: ''
+hardware:
+  scanner:
+    type: ''
+    notes: LSM 900 confocal; scanner type not stated on the wiki.
+    url: ''
+  magnification_changers:
+  - manufacturer: Zeiss
+    model: ''
+    magnification: 0.5
+    notes: ''
+    url: ''
+  - manufacturer: Zeiss
+    model: ''
+    magnification: 2.0
+    notes: ''
+    url: ''
+  detectors:
+  - id: axiocam_512_mono
+    kind: ccd
+    manufacturer: Zeiss
+    model: Axiocam 512 mono
+    pixel_pitch_um: 3.1
+    sensor_format_px: 4250 x 2838
+    bit_depth: 14
+    notes: Sony ICX834 EXview HAD CCD II; Peltier-cooled; ~350-1000 nm; exposure 250 us - 60 s; ~10 fps full frame, ~20 fps 2x2, ~35 fps 4x4 binned.
+    url: ''
+  - id: lsm900_gaasp
+    kind: gaasp_pmt
+    manufacturer: Zeiss
+    model: LSM 900 GaAsP PMT detection module
+    notes: Number of channels not stated.
+    url: ''
+  - id: airyscan_2
+    kind: ''
+    manufacturer: Zeiss
+    model: LSM 900 Airyscan 2
+    notes: Detector type not stated on this page.
+    url: ''
+  objectives:
+  - id: 5x_air
+    manufacturer: Zeiss
+    model: Plan-Apochromat 5x/0.35
+    magnification: 5.0
+    numerical_aperture: 0.35
+    working_distance: 5.10 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: With changer 0.5x/1x/2x - 2.5x (NA 0.12), 5x (NA 0.25), 10x (NA 0.35).
+    url: ''
+  - id: 20x_0_7_autocorr
+    manufacturer: Zeiss
+    model: Plan-Apochromat 20x/0.7 Autocorr
+    magnification: 20.0
+    numerical_aperture: 0.7
+    working_distance: 2.2 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - correction_collar
+    notes: With changer 0.5x/1x/2x - 10x (NA 0.35), 20x (NA 0.70), 40x (NA 0.70).
+    url: ''
+  - id: 20x_0_95_autocorr
+    manufacturer: Zeiss
+    model: Plan-Apochromat 20x/0.95 Autocorr
+    magnification: 20.0
+    numerical_aperture: 0.95
+    working_distance: 0.76 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - correction_collar
+    notes: With changer 0.5x/1x/2x - 10x (NA 0.50), 20x (NA 0.80), 40x (NA 0.95).
+    url: ''
+  - id: 50x_water_autocorr
+    manufacturer: Zeiss
+    model: Plan-Apochromat 50x/1.2 W Autocorr
+    magnification: 50.0
+    numerical_aperture: 1.2
+    working_distance: 0.84 mm
+    immersion: water
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - correction_collar
+    notes: AutoImmersion. With changer 0.5x/1x/2x - 25x, 50x, 100x (NA 1.20).
+    url: ''
+  sources:
+  - {id: led_385, kind: led, role: excitation, manufacturer: '', model: 385 nm LED, wavelength_nm: 385, notes: Wide-field LED., url: ''}
+  - {id: led_420, kind: led, role: excitation, manufacturer: '', model: 420 nm LED, wavelength_nm: 420, notes: Wide-field LED., url: ''}
+  - {id: led_470, kind: led, role: excitation, manufacturer: '', model: 470 nm LED, wavelength_nm: 470, notes: Wide-field LED., url: ''}
+  - {id: led_520, kind: led, role: excitation, manufacturer: '', model: 520 nm LED, wavelength_nm: 520, notes: Wide-field LED., url: ''}
+  - {id: led_567, kind: led, role: excitation, manufacturer: '', model: 567 nm LED, wavelength_nm: 567, notes: Wide-field LED., url: ''}
+  - {id: led_590, kind: led, role: excitation, manufacturer: '', model: 590 nm LED, wavelength_nm: 590, notes: Wide-field LED., url: ''}
+  - {id: led_625, kind: led, role: excitation, manufacturer: '', model: 625 nm LED, wavelength_nm: 625, notes: Wide-field LED., url: ''}
+  - id: transmitted_ir_led
+    kind: led
+    role: transmitted_illumination
+    manufacturer: ''
+    model: Transmitted-light illuminator with IR-LED
+    notes: Contrast method and path not documented.
+    url: ''
+  - {id: laser_405, kind: laser, technology: diode, role: excitation, manufacturer: '', model: Diode 405 nm, wavelength_nm: 405, power: 5 mW, notes: '', url: ''}
+  - {id: laser_488, kind: laser, technology: diode, role: excitation, manufacturer: '', model: Diode 488 nm, wavelength_nm: 488, power: 10 mW, notes: '', url: ''}
+  - {id: laser_561, kind: laser, technology: diode, role: excitation, manufacturer: '', model: Diode (SHG) 561 nm, wavelength_nm: 561, power: 10 mW, notes: Listed as "Diode (SHG)"., url: ''}
+  - {id: laser_640, kind: laser, technology: diode, role: excitation, manufacturer: '', model: Diode 640 nm, wavelength_nm: 640, power: 5 mW, notes: '', url: ''}
+  optical_path_elements:
+  - id: widefield_filter_sets
+    name: Widefield filter sets
+    stage_role: cube
+    element_type: turret
+    selection_mode: exclusive
+    notes: Filter sets as listed on the wiki; excitation is defined by the LEDs each set is listed for.
+    positions:
+      Pos_1:
+        name: 90 HE
+        component_type: filter_cube
+        compatible_source_ids: [led_385, led_470, led_567, led_625]
+        notes: Quadruple; DAPI, GFP/FITC, Cy3/TRITC, Cy5 (mCherry and Cy7 in parentheses on the wiki).
+        dichroic:
+          component_type: multiband_dichroic
+          cutoffs_nm: [405, 493, 575, 653]
+        emission_filter:
+          component_type: multiband_bandpass
+          bands:
+          - {center_nm: 425, width_nm: 30}
+          - {center_nm: 514, width_nm: 30}
+          - {center_nm: 592, width_nm: 25}
+          - {center_nm: 709, width_nm: 100}
+      Pos_2:
+        name: 91 HE (E)
+        component_type: filter_cube
+        compatible_source_ids: [led_420, led_520, led_590]
+        notes: Triple; CFP, YFP, mCherry (Cy5 in the broad 688/145 channel).
+        dichroic:
+          component_type: multiband_dichroic
+          cutoffs_nm: [450, 538, 610]
+        emission_filter:
+          component_type: multiband_bandpass
+          bands:
+          - {center_nm: 467, width_nm: 24}
+          - {center_nm: 555, width_nm: 25}
+          - {center_nm: 687, width_nm: 145}
+      Pos_3:
+        name: 92 HE (E)
+        component_type: filter_cube
+        compatible_source_ids: [led_385, led_470, led_590]
+        notes: Triple; DAPI, GFP/FITC, mCherry (Cy5 in the broad 688/145 channel).
+        dichroic:
+          component_type: multiband_dichroic
+          cutoffs_nm: [405, 493, 610]
+        emission_filter:
+          component_type: multiband_bandpass
+          bands:
+          - {center_nm: 425, width_nm: 30}
+          - {center_nm: 524, width_nm: 50}
+          - {center_nm: 688, width_nm: 145}
+  - id: lsm_detection_splitting
+    name: LSM 900 emission routing (not documented)
+    stage_role: splitter
+    element_type: splitter
+    selection_mode: multiple
+    supported_branch_modes:
+    - selected
+    notes: >-
+      Stands for the main beam splitter and emission optics of the LSM 900. The wiki does
+      not list them; this element records the fork, not a known component.
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes:
+  - widefield_fluorescence
+  illumination_sequence:
+  - source_id: led_385
+  - source_id: led_420
+  - source_id: led_470
+  - source_id: led_520
+  - source_id: led_567
+  - source_id: led_590
+  - source_id: led_625
+  - optical_path_element_id: widefield_filter_sets
+  detection_sequence:
+  - optical_path_element_id: widefield_filter_sets
+  - endpoint_id: axiocam_512_mono
+- id: confocal_point
+  route_type: confocal_point
+  imaging_modes:
+  - confocal_point
+  - ism
+  illumination_sequence:
+  - source_id: laser_405
+  - source_id: laser_488
+  - source_id: laser_561
+  - source_id: laser_640
+  detection_sequence:
+  - optical_path_element_id: lsm_detection_splitting
+  - branches:
+      selection_mode: multiple
+      items:
+      - branch_id: to_gaasp
+        label: To LSM 900 GaAsP PMT module
+        mode: selected
+        sequence:
+        - endpoint_id: lsm900_gaasp
+      - branch_id: to_airyscan
+        label: To Airyscan 2
+        mode: selected
+        sequence:
+        - endpoint_id: airyscan_2

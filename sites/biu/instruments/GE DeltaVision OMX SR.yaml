@@ -1,0 +1,75 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Super-resolution/#HGEDeltaVisionOMXSR
+#         (page last modified 2025/08/20)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/super-resolution
+instrument:
+  display_name: GE DeltaVision OMX SR
+  instrument_id: scope-ge-deltavision-omx-sr
+  manufacturer: GE
+  model: DeltaVision OMX SR
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: ''
+  ocular_availability: unknown
+  location: Room A123b
+  notes: >-
+    Structured illumination super-resolution microscope for 3D-SIM, 2D-SIM and
+    2D-SIM-TIRF (helsinki.fi), also capable of ring-TIRF and localization microscopy
+    (STORM, PALM). Four diode laser modules for SIM, TIRF and widefield imaging; three
+    sCMOS cameras. Suggested objective use: 60x/1.42 for SIM, 60x/1.49 for TIRF, 60x/1.30
+    silicone for widefield.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Super-resolution/#HGEDeltaVisionOMXSR
+capabilities:
+  imaging_modes: [widefield_fluorescence, sim, tirf, smlm]
+  contrast_methods: []
+  readouts: []
+  workflows: [super_resolution]
+  assay_operations: []
+  non_optical: []
+modules:
+- {type: ring_tirf, manufacturer: '', model: '', notes: Ring-TIRF (helsinki.fi)., url: ''}
+software_status: documented
+software:
+- {role: acquisition, name: AcquireSR, version: '4.4', developer: '', notes: Written "AquireSR 4.4" on the wiki., url: ''}
+- {role: processing, name: softWoRx, version: '7.0', developer: '', notes: Image reconstruction., url: ''}
+hardware:
+  scanner: {type: none, notes: '', url: ''}
+  detectors:
+  - {id: scmos_1, kind: scmos, manufacturer: '', model: sCMOS camera, notes: One of three sCMOS cameras; make and model not stated., url: ''}
+  - {id: scmos_2, kind: scmos, manufacturer: '', model: sCMOS camera, notes: One of three sCMOS cameras; make and model not stated., url: ''}
+  - {id: scmos_3, kind: scmos, manufacturer: '', model: sCMOS camera, notes: One of three sCMOS cameras; make and model not stated., url: ''}
+  objectives:
+  - {id: 60x_oil_sim, manufacturer: '', model: PlanApo N 60x/1.42 Oil, magnification: 60.0, numerical_aperture: 1.42, working_distance: 0.15 mm, immersion: oil, correction: plan_apochromat, is_installed: true, specialties: [sim], notes: Cover glass 0.17 mm; suggested for SIM., url: ''}
+  - {id: 60x_oil_tirf, manufacturer: '', model: Apo N 60x/1.49 Oil, magnification: 60.0, numerical_aperture: 1.49, working_distance: 0.10 mm, immersion: oil, correction: apochromat, is_installed: true, specialties: [tirf], notes: Cover glass 0.13-0.19 mm; suggested for TIRF., url: ''}
+  - {id: 60x_silicone, manufacturer: '', model: UPlanSApo 60x/1.30 Si, magnification: 60.0, numerical_aperture: 1.3, working_distance: 0.30 mm, immersion: silicone, correction: plan_apochromat, is_installed: true, specialties: [], notes: Cover glass 0.15-0.19 mm; suggested for widefield., url: ''}
+  sources:
+  - {id: laser_405, kind: laser, technology: diode, role: excitation, manufacturer: '', model: 405 nm diode, wavelength_nm: 405, power: '', notes: Written "405 nn" on the wiki., url: ''}
+  - {id: laser_488, kind: laser, technology: diode, role: excitation, manufacturer: '', model: 488 nm diode, wavelength_nm: 488, power: '', notes: '', url: ''}
+  - {id: laser_568, kind: laser, technology: diode, role: excitation, manufacturer: '', model: 568 nm diode, wavelength_nm: 568, power: '', notes: '', url: ''}
+  - {id: laser_640, kind: laser, technology: diode, role: excitation, manufacturer: '', model: 640 nm diode, wavelength_nm: 640, power: '', notes: '', url: ''}
+  optical_path_elements:
+  - id: camera_splitting
+    name: Emission routing to cameras (not documented)
+    stage_role: splitter
+    element_type: splitter
+    selection_mode: multiple
+    supported_branch_modes: [selected]
+    notes: The wiki lists no dichroics or emission filters; this element records the fork to the three cameras, not a known component.
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes: [widefield_fluorescence, sim, tirf, smlm]
+  illumination_sequence:
+  - source_id: laser_405
+  - source_id: laser_488
+  - source_id: laser_568
+  - source_id: laser_640
+  detection_sequence:
+  - optical_path_element_id: camera_splitting
+  - branches:
+      selection_mode: multiple
+      items:
+      - {branch_id: to_camera_1, label: To sCMOS camera 1, mode: selected, sequence: [{endpoint_id: scmos_1}]}
+      - {branch_id: to_camera_2, label: To sCMOS camera 2, mode: selected, sequence: [{endpoint_id: scmos_2}]}
+      - {branch_id: to_camera_3, label: To sCMOS camera 3, mode: selected, sequence: [{endpoint_id: scmos_3}]}

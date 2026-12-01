@@ -1,0 +1,144 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Confocal%20microscopy/#HZeissLSM880
+#         (page last modified 2026/11/25)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/confocal-and-multiphoton-microscopes
+instrument:
+  display_name: Zeiss LSM 880
+  instrument_id: scope-zeiss-lsm-880
+  manufacturer: Zeiss
+  model: LSM 880
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room B502b
+  notes: >-
+    Inverted confocal with GaAsP detector, AiryScan (Fast) detector, PicoQuant FLIM
+    detector and full environmental chamber. The PicoQuant FLIM detector and multiphoton
+    imaging (wiki keyword) are named, but no FLIM detector or multiphoton laser is listed,
+    so neither is modelled. Transmitted light: brightfield and DIC (ask staff for the DIC
+    prisms); the transmitted-light source is not documented. VIS-mode fluorescence filter
+    sets 49, 38, 43 and 50 are listed without a documented light source. Secondary beam
+    splitters: Mirror, SBS LP 490, LP 515, LP 545, LP 635, SP 545, SP 610, Plate. Modules:
+    Experiment designer, Tiles & Positions, FRAP, FRET. To heat the sample to 37 °C set the
+    incubator to H Insert P +38.0 °C and H Unit XL +38.2 °C. 40x and 63x water objectives
+    are available on request.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Confocal%20microscopy/#HZeissLSM880
+capabilities:
+  imaging_modes:
+  - confocal_point
+  - ism
+  contrast_methods: []
+  readouts:
+  - fret
+  workflows:
+  - live_cell_imaging
+  assay_operations:
+  - frap
+  non_optical: []
+modules:
+- {type: airyscan, manufacturer: Zeiss, model: AiryScan (Fast), notes: '', url: ''}
+- {type: hardware_autofocus, manufacturer: Zeiss, model: Definite Focus, notes: '', url: ''}
+- {type: incubation, manufacturer: Pecon, model: Incubator insert PM S1, notes: 'Temperature and CO2 control; observation area 32 x 30 mm (oval); large environmental chamber.', url: ''}
+- {type: motorized_stage, manufacturer: '', model: '', notes: Scanning stage for multipoint or mosaic imaging., url: ''}
+software_status: documented
+software:
+- {role: acquisition, name: Zeiss ZEN 2, version: '', developer: Zeiss, notes: Version not stated on the wiki., url: ''}
+hardware:
+  scanner: {type: '', notes: Scanner type not stated on the wiki., url: ''}
+  hardware_autofocus: {is_installed: true, type: ''}
+  environment:
+    temperature_control: true
+    co2_control: true
+    notes: Large environmental chamber with Pecon incubator insert PM S1.
+  stages:
+  - {type: xy_motorized, manufacturer: '', model: ''}
+  detectors:
+  - {id: pmt_1, kind: pmt, manufacturer: Zeiss, model: PMT, notes: One of two PMTs., url: ''}
+  - {id: pmt_2_cooled, kind: pmt, manufacturer: Zeiss, model: PMT (extra cooling), notes: Extra cooling for increased infrared sensitivity., url: ''}
+  - {id: gaasp, kind: gaasp_pmt, manufacturer: Zeiss, model: GaAsP detector, notes: '', url: ''}
+  - {id: airyscan, kind: '', manufacturer: Zeiss, model: Airyscan detector, notes: Detector type not stated., url: ''}
+  - {id: transmitted_pmt, kind: pmt, manufacturer: Zeiss, model: T-PMT transmitted-light detector, notes: Transmitted-light source and path not documented., url: ''}
+  objectives:
+  - {id: 10x_air, manufacturer: Zeiss, model: Plan-Apochromat 10x/0.45, magnification: 10.0, numerical_aperture: 0.45, working_distance: 2 mm, immersion: air, correction: plan_apochromat, is_installed: true, specialties: [], notes: '', url: ''}
+  - {id: 20x_air, manufacturer: Zeiss, model: Plan-Apochromat 20x/0.80, magnification: 20.0, numerical_aperture: 0.8, working_distance: 0.55 mm, immersion: air, correction: plan_apochromat, is_installed: true, specialties: [], notes: '', url: ''}
+  - {id: 40x_water, manufacturer: Zeiss, model: C-Apochromat 40x/1.20 W, magnification: 40.0, numerical_aperture: 1.2, working_distance: 0.28 mm, immersion: water, correction: apochromat, is_installed: true, specialties: [], notes: '', url: ''}
+  - {id: 40x_oil, manufacturer: Zeiss, model: Plan-Apochromat 40x/1.40 Oil, magnification: 40.0, numerical_aperture: 1.4, working_distance: 0.13 mm, immersion: oil, correction: plan_apochromat, is_installed: true, specialties: [], notes: '', url: ''}
+  - {id: 63x_oil, manufacturer: Zeiss, model: Plan-Apochromat 63x/1.40 Oil, magnification: 63.0, numerical_aperture: 1.4, working_distance: 0.19 mm, immersion: oil, correction: plan_apochromat, is_installed: true, specialties: [], notes: '', url: ''}
+  sources:
+  - {id: laser_405, kind: laser, technology: diode, role: excitation, manufacturer: '', model: Diode 405 nm, wavelength_nm: 405, power: '', notes: '', url: ''}
+  - {id: laser_458, kind: laser, role: excitation, manufacturer: '', model: Argon 458 nm, wavelength_nm: 458, power: '', notes: '', url: ''}
+  - {id: laser_488, kind: laser, role: excitation, manufacturer: '', model: Argon 488 nm, wavelength_nm: 488, power: '', notes: '', url: ''}
+  - {id: laser_514, kind: laser, role: excitation, manufacturer: '', model: Argon 514 nm, wavelength_nm: 514, power: '', notes: '', url: ''}
+  - {id: laser_561, kind: laser, technology: diode, role: excitation, manufacturer: '', model: Diode 561 nm, wavelength_nm: 561, power: '', notes: '', url: ''}
+  - {id: laser_633, kind: laser, role: excitation, manufacturer: '', model: Helium-Neon 633 nm, wavelength_nm: 633, power: '', notes: '', url: ''}
+  optical_path_elements:
+  - id: main_beam_splitter
+    name: Main beam splitter
+    stage_role: dichroic
+    element_type: turret
+    selection_mode: exclusive
+    notes: Positions as listed on the wiki; transmission spectra not stated.
+    positions:
+      Pos_1: {name: MBS 458, component_type: dichroic}
+      Pos_2: {name: MBS 458/514, component_type: multiband_dichroic}
+      Pos_3: {name: MBS 458/461, component_type: multiband_dichroic}
+      Pos_4: {name: MBS 488, component_type: dichroic}
+      Pos_5: {name: MBS 488/561, component_type: multiband_dichroic}
+      Pos_6: {name: MBS 488/561/633, component_type: multiband_dichroic}
+      Pos_7: {name: MBS T89/R20}
+      Pos_8: {name: Plate}
+  - id: detection_splitting
+    name: Emission routing to detectors (not documented)
+    stage_role: splitter
+    element_type: splitter
+    selection_mode: multiple
+    supported_branch_modes: [selected]
+    notes: >-
+      Stands for the secondary beam splitters (listed in the instrument notes) and other
+      emission optics. Which splitter feeds which detector is not documented; this element
+      records the fork, not a known component.
+  - id: airyscan_filters
+    name: AiryScan emission filters
+    stage_role: emission
+    element_type: filter_wheel
+    selection_mode: exclusive
+    notes: Positions as listed on the wiki. Positions with a longpass part are recorded by name only.
+    positions:
+      Pos_1: {name: Plate}
+      Pos_2:
+        name: BP 420-480 + BP 495-550
+        component_type: multiband_bandpass
+        bands: [{center_nm: 450, width_nm: 60}, {center_nm: 522.5, width_nm: 55}]
+      Pos_3:
+        name: BP 420-480 + BP 495-620
+        component_type: multiband_bandpass
+        bands: [{center_nm: 450, width_nm: 60}, {center_nm: 557.5, width_nm: 125}]
+      Pos_4: {name: BP 420-480 + LP 605}
+      Pos_5: {name: BP 465-505 + LP 525}
+      Pos_6: {name: BP 495-550 + LP 570}
+      Pos_7: {name: BP 570-620 + LP 645}
+  endpoints: []
+light_paths:
+- id: confocal_point
+  route_type: confocal_point
+  imaging_modes: [confocal_point, ism]
+  readouts: [fret]
+  illumination_sequence:
+  - source_id: laser_405
+  - source_id: laser_458
+  - source_id: laser_488
+  - source_id: laser_514
+  - source_id: laser_561
+  - source_id: laser_633
+  - optical_path_element_id: main_beam_splitter
+  detection_sequence:
+  - optical_path_element_id: main_beam_splitter
+  - optical_path_element_id: detection_splitting
+  - branches:
+      selection_mode: multiple
+      items:
+      - {branch_id: to_pmt_1, label: To PMT 1, mode: selected, sequence: [{endpoint_id: pmt_1}]}
+      - {branch_id: to_pmt_2, label: To cooled PMT 2, mode: selected, sequence: [{endpoint_id: pmt_2_cooled}]}
+      - {branch_id: to_gaasp, label: To GaAsP detector, mode: selected, sequence: [{endpoint_id: gaasp}]}
+      - {branch_id: to_airyscan, label: To Airyscan detector, mode: selected, sequence: [{optical_path_element_id: airyscan_filters}, {endpoint_id: airyscan}]}

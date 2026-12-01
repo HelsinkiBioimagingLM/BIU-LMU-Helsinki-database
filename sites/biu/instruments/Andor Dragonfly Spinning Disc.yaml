@@ -1,0 +1,102 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Confocal%20microscopy/#HAndorDragonfly
+#         (page last modified 2026/11/25)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/confocal-and-multiphoton-microscopes
+#                (also listed on the super-resolution and widefield pages)
+instrument:
+  display_name: Andor Dragonfly Spinning Disc
+  instrument_id: scope-andor-dragonfly-505
+  manufacturer: Andor
+  model: Dragonfly 505
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room A509a2
+  notes: >-
+    Andor Dragonfly 505 high-speed spinning disc confocal on a fully motorized inverted
+    Nikon Eclipse Ti2 with full environmental chamber and Perfect Focus System
+    (helsinki.fi; the widefield page heading says "Nikon Eclipse Ti-E"). helsinki.fi also
+    lists TIRF and SRRF-Stream super-resolution; the TIRF path is not documented, so it is
+    not modelled yet. Eyepiece filters DAPI-50606, GFP-30309, TRITC-B 05 and mCherry-C are
+    listed without a documented light source. Imaging filters include a TR-POL-DIC-FWL
+    polarizer. Use Fusion OFFLINE for data export when not using the microscope.
+    40x Apo LWD water: suitable for NIR labels, chromatic correction 405-950 nm.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Confocal%20microscopy/#HAndorDragonfly
+capabilities:
+  imaging_modes: [confocal_spinning_disk]
+  contrast_methods: []
+  readouts: []
+  workflows: [live_cell_imaging, super_resolution]
+  assay_operations: []
+  non_optical: []
+modules:
+- {type: hardware_autofocus, manufacturer: Nikon, model: Perfect Focus System, notes: '', url: ''}
+- {type: environmental_enclosure, manufacturer: '', model: '', notes: Full environmental chamber (helsinki.fi)., url: ''}
+software_status: documented
+software:
+- {role: acquisition, name: Andor Fusion, version: '2.8', developer: Andor, notes: 'Wiki lists Fusion "2.0, 2.8 (17.11.2026)".', url: ''}
+- {role: processing, name: ClearView-GPU, version: '', developer: Andor, notes: Online deconvolution., url: ''}
+- {role: processing, name: SRRF-Stream, version: '', developer: Andor, notes: Real-time super-resolution (iXon)., url: ''}
+- {role: analysis, name: Bitplane Imaris, version: '', developer: Bitplane, notes: '', url: ''}
+hardware:
+  scanner: {type: spinning_disk, pinhole_um: 40, notes: Two pinhole options, 40 and 25 um (helsinki.fi)., url: ''}
+  hardware_autofocus: {is_installed: true, type: ''}
+  detectors:
+  - {id: zyla_42, kind: scmos, manufacturer: Andor, model: Zyla 4.2, notes: '', url: ''}
+  - {id: ixon_888, kind: emccd, manufacturer: Andor, model: iXon 888 U3, notes: '', url: ''}
+  objectives:
+  - {id: 10x_air_ph1, manufacturer: Nikon, model: Plan Fluor DL 10x/0.30 Ph1, magnification: 10.0, numerical_aperture: 0.3, working_distance: 15.2 mm, immersion: air, correction: plan_fluorite, is_installed: true, specialties: [phase], notes: '', url: ''}
+  - {id: 20x_air, manufacturer: Nikon, model: Plan Apo λ 20x/0.75, magnification: 20.0, numerical_aperture: 0.75, working_distance: 1.0 mm, immersion: air, correction: plan_apochromat, is_installed: true, specialties: [], notes: '', url: ''}
+  - {id: 40x_water, manufacturer: Nikon, model: Apo LWD 40x/1.15 W, magnification: 40.0, numerical_aperture: 1.15, working_distance: 0.6 mm, immersion: water, correction: apochromat, is_installed: true, specialties: [long_working_distance, ir_transmission], notes: Not plan corrected. Suitable for NIR labels; chromatic correction 405-950 nm., url: ''}
+  - {id: 40x_silicone, manufacturer: Nikon, model: Plan Apo λ 40x/1.25 Sil, magnification: 40.0, numerical_aperture: 1.25, working_distance: 0.3 mm, immersion: silicone, correction: plan_apochromat, is_installed: true, specialties: [], notes: '', url: ''}
+  - {id: 60x_water, manufacturer: Nikon, model: Plan Apo VC 60x/1.2 W, magnification: 60.0, numerical_aperture: 1.2, working_distance: 0.29 mm, immersion: water, correction: plan_apochromat, is_installed: true, specialties: [], notes: '', url: ''}
+  - {id: 100x_oil_tirf, manufacturer: Nikon, model: SR Apo TIRF 100x/1.49 Oil, magnification: 100.0, numerical_aperture: 1.49, working_distance: 0.12 mm, immersion: oil, correction: apochromat, is_installed: true, specialties: [tirf], notes: Not plan corrected., url: ''}
+  sources:
+  - {id: laser_404, kind: laser, role: excitation, manufacturer: '', model: 404 nm, wavelength_nm: 404, power: 100 mW, notes: '', url: ''}
+  - {id: laser_488, kind: laser, role: excitation, manufacturer: '', model: 488 nm, wavelength_nm: 488, power: 150 mW, notes: '', url: ''}
+  - {id: laser_561, kind: laser, role: excitation, manufacturer: '', model: 561 nm, wavelength_nm: 561, power: 100 mW, notes: '', url: ''}
+  - {id: laser_642, kind: laser, role: excitation, manufacturer: '', model: 642 nm, wavelength_nm: 642, power: 110 mW, notes: '', url: ''}
+  - {id: laser_730, kind: laser, role: excitation, manufacturer: '', model: 730 nm, wavelength_nm: 730, power: 30 mW, notes: '', url: ''}
+  optical_path_elements:
+  - id: imaging_emission_filters
+    name: Imaging emission filters
+    stage_role: emission
+    element_type: filter_wheel
+    selection_mode: exclusive
+    notes: >-
+      Imaging filters as listed on the wiki (written as "445 -46 nm" etc., read here as
+      centre/width). Whether this wheel sits before both cameras is not documented.
+    positions:
+      Pos_1: {name: 445/46, component_type: bandpass, bands: [{center_nm: 445, width_nm: 46}]}
+      Pos_2: {name: 521/38, component_type: bandpass, bands: [{center_nm: 521, width_nm: 38}]}
+      Pos_3: {name: 594/43, component_type: bandpass, bands: [{center_nm: 594, width_nm: 43}]}
+      Pos_4: {name: 685/47, component_type: bandpass, bands: [{center_nm: 685, width_nm: 47}]}
+      Pos_5: {name: 809/90, component_type: bandpass, bands: [{center_nm: 809, width_nm: 90}]}
+      Pos_6: {name: 445/521/594/685/809, component_type: multiband_bandpass}
+  - id: camera_selection
+    name: Camera selection (not documented)
+    stage_role: splitter
+    element_type: selector
+    selection_mode: exclusive
+    supported_branch_modes: [selected]
+    notes: Records the choice between the two cameras; the selecting optics are not documented.
+  endpoints: []
+light_paths:
+- id: confocal_spinning_disk
+  route_type: confocal_spinning_disk
+  imaging_modes: [confocal_spinning_disk]
+  illumination_sequence:
+  - source_id: laser_404
+  - source_id: laser_488
+  - source_id: laser_561
+  - source_id: laser_642
+  - source_id: laser_730
+  detection_sequence:
+  - optical_path_element_id: imaging_emission_filters
+  - optical_path_element_id: camera_selection
+  - branches:
+      selection_mode: exclusive
+      items:
+      - {branch_id: to_zyla, label: To Andor Zyla 4.2 sCMOS, mode: selected, sequence: [{endpoint_id: zyla_42}]}
+      - {branch_id: to_ixon, label: To Andor iXon 888 EMCCD, mode: selected, sequence: [{endpoint_id: ixon_888}]}

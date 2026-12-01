@@ -1,0 +1,15 @@
+# BIU has no spare-objective inventory recorded in this repository yet.
+#
+# The objective-pool schema requires a source document, so the source block below
+# states that none exists rather than naming one. sha256 is the hash of empty
+# content. Replace the whole file when BIU provides a spare-objective list.
+schema_version: 1
+source:
+  file_name: "none recorded"
+  sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+  compiled_by: "not recorded"
+  date_text: "not recorded"
+  date_iso: null
+  working_distance_unit: null
+families: []
+items: []

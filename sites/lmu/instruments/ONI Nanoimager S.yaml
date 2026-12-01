@@ -1,0 +1,89 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Super-resolution/ONI%20Nanoimager%20S/
+#         (last modified 2024/01/24). Not linked from the wiki Microscopes list; linked from helsinki.fi.
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/super-resolution-microscopes
+#         ("To be continued work in progress."; no room stated)
+instrument:
+  display_name: ONI Nanoimager S
+  instrument_id: scope-oni-nanoimager-s
+  manufacturer: ONI
+  model: Nanoimager S
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: ''
+  ocular_availability: unknown
+  location: ''
+  notes: >-
+    dSTORM, PALM, single-particle tracking, TIRF, HILO and smFRET microscope (wiki). The
+    image is split on the camera chip: the far-red channel is always on the right side,
+    the other colour (blue, green or red) on the left; when imaging two channels
+    simultaneously, one must be far red. Camera field of view 50 um x 80 um. HILO is not
+    a term in the imaging-mode vocabulary and is recorded here only.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Super-resolution/ONI%20Nanoimager%20S/
+capabilities:
+  imaging_modes:
+  - tirf
+  - smlm
+  contrast_methods: []
+  readouts:
+  - fret
+  workflows:
+  - super_resolution
+  - single_molecule
+  - single_particle_tracking
+  assay_operations: []
+  non_optical: []
+modules: []
+software_status: unknown
+software: []
+hardware:
+  scanner:
+    type: none
+    notes: ''
+    url: ''
+  stages:
+  - type: other
+    manufacturer: ''
+    model: Closed-loop piezo XYZ stage
+    step_size_um: 0.001
+  detectors:
+  - id: scmos_camera
+    kind: scmos
+    manufacturer: ''
+    model: sCMOS camera
+    notes: Field of view 50 um x 80 um; two-channel split on the chip. Make and model not stated.
+    url: ''
+  objectives:
+  - id: 100x_oil
+    manufacturer: ''
+    model: 100x/1.49 Oil
+    magnification: 100.0
+    numerical_aperture: 1.49
+    immersion: oil
+    correction: ''
+    is_installed: true
+    specialties: []
+    notes: Full designation not stated on the wiki.
+    url: ''
+  sources:
+  - {id: laser_405, kind: laser, role: excitation, manufacturer: '', model: 405 nm (Violet), wavelength_nm: 405, power: 1000 mW, notes: Power as stated on the wiki., url: ''}
+  - {id: laser_488, kind: laser, role: excitation, manufacturer: '', model: 488 nm (Blue), wavelength_nm: 488, power: 1000 mW, notes: Power as stated on the wiki., url: ''}
+  - {id: laser_561, kind: laser, role: excitation, manufacturer: '', model: 561 nm (Green), wavelength_nm: 561, power: 1000 mW, notes: Power as stated on the wiki., url: ''}
+  - {id: laser_640, kind: laser, role: excitation, manufacturer: '', model: 640 nm (Red), wavelength_nm: 640, power: 1000 mW, notes: Power as stated on the wiki., url: ''}
+  optical_path_elements: []
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes:
+  - tirf
+  - smlm
+  readouts:
+  - fret
+  illumination_sequence:
+  - source_id: laser_405
+  - source_id: laser_488
+  - source_id: laser_561
+  - source_id: laser_640
+  detection_sequence:
+  - endpoint_id: scmos_camera

@@ -1,0 +1,27 @@
+# Biomedicum Imaging Unit (BIU), University of Helsinki — site configuration.
+#
+# Sources (read 2026-12-01):
+#   https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments
+#   https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/
+#
+# Values left empty are not stated in those sources; they are open questions for
+# BIU staff (see docs/import_review.md), not values to fill in by assumption.
+facility:
+  short_name: "BIU"
+  full_name: "Biomedicum Imaging Unit, University of Helsinki"
+  site_name: "BIU Microscopy Dashboard"
+  site_description: "Microscope inventory and optical-path documentation for the Biomedicum Imaging Unit (BIU), University of Helsinki, Meilahti campus."
+  # GitHub Pages of the Helsinki fork; each unit is a subfolder of the one Pages site
+  # (built by .github/workflows/deploy-dashboard.yml).
+  public_site_url: "https://helsinkibioimaginglm.github.io/BIU-LMU-Helsinki-database/biu/"
+  source_repository_url: "https://github.com/HelsinkiBioimagingLM/BIU-LMU-Helsinki-database"
+  # Not stated on the unit's pages; question for staff.
+  contact_url: "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/personnel"
+  organization_url: "https://www.helsinki.fi/en/infrastructures/bioimaging/biomedicum-imaging-unit"
+  non_public_instrument_ids: []
+  acknowledgements:
+    # Not stated on the unit's pages; question for staff.
+    standard: "Imaging was performed at the Biomedicum Imaging Unit, University of Helsinki, supported by HiLIFE and Biocenter Finland."
+branding:
+  logo: "assets/images/logo.svg"
+  favicon: "assets/images/favicon.svg"

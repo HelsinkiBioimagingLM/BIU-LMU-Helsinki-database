@@ -1,0 +1,178 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/High%20content%20screening/MolecularDevices%20Micro/
+#         (last modified 2026/12/01)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/high-content-screening
+instrument:
+  display_name: MolecularDevices Micro
+  instrument_id: scope-molecular-devices-micro
+  manufacturer: Molecular Devices
+  model: ''
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: ''
+  ocular_availability: unknown
+  location: Room 2037b
+  notes: >-
+    High-content imaging system. The exact model is not stated (page title
+    "MolecularDevices Micro"; a documentation link names the ImageXpress Micro Confocal).
+    helsinki.fi lists widefield fluorescence, transmitted light and spinning disc confocal
+    imaging modes and live-cell imaging; only the widefield fluorescence path is documented
+    on the wiki, so the others are not modelled yet. Room for four objectives at a time;
+    listed configurations "20pa20ph10pa40wi" and "20pa4pa10pa40wi". Plate calibrations
+    include Corning 3474 96-well, Ibidi uPlate 96-well and Revvity PhenoPlate 384-well.
+    Instrument power can be left on. Booking via OpenIRIS.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/High%20content%20screening/MolecularDevices%20Micro/
+capabilities:
+  imaging_modes:
+  - widefield_fluorescence
+  contrast_methods: []
+  readouts: []
+  workflows:
+  - high_content_screening
+  assay_operations: []
+  non_optical: []
+modules: []
+software_status: documented
+software:
+- role: acquisition
+  name: MetaXpress
+  version: ''
+  developer: Molecular Devices
+  notes: Version not stated on the wiki.
+  url: ''
+hardware:
+  scanner:
+    type: ''
+    notes: helsinki.fi lists spinning disc confocal imaging; scanner hardware not stated on the wiki.
+    url: ''
+  detectors:
+  - id: scmos_camera
+    kind: scmos
+    manufacturer: ''
+    model: 4.2 Mpixel sCMOS
+    sensor_format_px: 2160 x 2160
+    bit_depth: 16
+    qe_peak_pct: 82
+    notes: 40 fps; TIFF output. Make and model not stated.
+    url: ''
+  objectives:
+  - id: 4x_air
+    manufacturer: Nikon
+    model: CFI Plan Apochromat Lambda D 4X
+    magnification: 4.0
+    numerical_aperture: 0.2
+    working_distance: 20.0 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: Wiki resolution 1.55 um. Shares the fourth position with the 20X Ph1 objective.
+    url: ''
+  - id: 10x_air
+    manufacturer: Nikon
+    model: Plan Apo Lambda 10X
+    magnification: 10.0
+    numerical_aperture: 0.45
+    working_distance: 16 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: Wiki resolution 690 nm, pixel size 680 nm.
+    url: ''
+  - id: 20x_air
+    manufacturer: Nikon
+    model: Plan Apo Lambda 20X
+    magnification: 20.0
+    numerical_aperture: 0.8
+    working_distance: 0.8 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: Wiki resolution 388 nm, pixel size 340 nm.
+    url: ''
+  - id: 20x_ph1_elwd
+    manufacturer: Nikon
+    model: S Plan Fluor ELWD ADM 20X Ph1
+    magnification: 20.0
+    numerical_aperture: 0.45
+    working_distance: 6.9-8.2 mm
+    immersion: air
+    correction: plan_fluorite
+    is_installed: true
+    specialties:
+    - phase
+    - long_working_distance
+    notes: Wiki resolution 690 nm, pixel size 345 nm. Shares the fourth position with the 4X objective.
+    url: ''
+  - id: 40x_water
+    manufacturer: Nikon
+    model: Apo LambdaS LWD 40X Water
+    magnification: 40.0
+    numerical_aperture: 1.15
+    immersion: water
+    correction: apochromat
+    is_installed: true
+    specialties:
+    - long_working_distance
+    notes: Wiki resolution 270 nm, pixel size 170 nm.
+    url: ''
+  sources:
+  - id: lumencor_aura
+    kind: led
+    role: excitation
+    manufacturer: Lumencor
+    model: AURA Light Engine
+    notes: Excitation filters are built into the light source. LED powers (mW) - DAPI 200, FITC 200, TRITC 300, Texas Red 200, Cy5 155.
+    url: ''
+  optical_path_elements:
+  - id: channel_filter_sets
+    name: Channel filter sets
+    stage_role: cube
+    element_type: selector
+    selection_mode: exclusive
+    notes: Excitation, dichroic and emission per channel as listed on the wiki; excitation filters are in the light source. FPbase https://www.fpbase.org/microscope/bwpy6yRy9Xsg6hknQjdKEh/
+    positions:
+      Pos_1:
+        name: DAPI
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 377, width_nm: 54}
+        dichroic: {component_type: dichroic, cut_on_nm: 409}
+        emission_filter: {component_type: bandpass, center_nm: 447, width_nm: 60}
+      Pos_2:
+        name: FITC
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 475, width_nm: 28}
+        dichroic: {component_type: dichroic, cut_on_nm: 506}
+        emission_filter: {component_type: bandpass, center_nm: 536, width_nm: 40}
+      Pos_3:
+        name: Cy3 (TRITC)
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 543, width_nm: 27}
+        dichroic: {component_type: dichroic, cut_on_nm: 562}
+        emission_filter: {component_type: bandpass, center_nm: 593, width_nm: 40}
+      Pos_4:
+        name: Texas Red
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 560, width_nm: 32}
+        dichroic: {component_type: dichroic, cut_on_nm: 593}
+        emission_filter: {component_type: bandpass, center_nm: 624, width_nm: 40}
+      Pos_5:
+        name: Cy5
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 631, width_nm: 28}
+        dichroic: {component_type: dichroic, cut_on_nm: 660}
+        emission_filter: {component_type: bandpass, center_nm: 692, width_nm: 40}
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes:
+  - widefield_fluorescence
+  illumination_sequence:
+  - source_id: lumencor_aura
+  - optical_path_element_id: channel_filter_sets
+  detection_sequence:
+  - optical_path_element_id: channel_filter_sets
+  - endpoint_id: scmos_camera

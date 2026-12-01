@@ -1,0 +1,218 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Widefield/Aurox%20Clarity%20DMI6000/
+#         (last modified 2025/07/16)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/spinning-disc-widefield-microscopes
+instrument:
+  display_name: Aurox Clarity - Leica
+  instrument_id: scope-aurox-clarity-leica
+  manufacturer: Aurox
+  model: Clarity
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room 2028.1
+  notes: >-
+    Aurox Clarity laser-free confocal on a fully motorized inverted Leica DMI6000B stand
+    with Leica STP6000 remote controller. helsinki.fi describes it as a laser-free
+    structured illumination spinning disc confocal that can also be used as a widefield
+    microscope. Wiki page title: "Aurox Clarity DMI6000".
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Widefield/Aurox%20Clarity%20DMI6000/
+capabilities:
+  imaging_modes:
+  - confocal_spinning_disk
+  - widefield_fluorescence
+  contrast_methods: []
+  readouts: []
+  workflows: []
+  assay_operations: []
+  non_optical: []
+modules:
+- type: motorized_stage
+  manufacturer: Leica Microsystems
+  model: ''
+  notes: Leica motorized xy-stage.
+  url: ''
+software_status: documented
+software:
+- role: acquisition
+  name: Aurox Visionary
+  version: 4.3.3
+  developer: Aurox
+  notes: Wiki lists "Aurox Visionary 4.3.3 (3.10.2021)".
+  url: ''
+hardware:
+  scanner:
+    type: spinning_disk
+    notes: Aurox Clarity laser-free confocal unit (structured illumination spinning disc per helsinki.fi).
+    url: https://aurox.co.uk/product/aurox-clarity/
+  stages:
+  - type: xy_motorized
+    manufacturer: Leica Microsystems
+    model: ''
+  detectors:
+  - id: orca_flash4_v2
+    kind: scmos
+    manufacturer: Hamamatsu
+    model: ORCA-Flash4.0 V2
+    product_code: C11440-22CU
+    sensor_format_px: 2048 x 2048
+    notes: Dual CameraLink connection.
+    url: ''
+  objectives:
+  - id: 10x_air
+    manufacturer: Leica Microsystems
+    model: HC PL APO 10x/0.4 CS
+    magnification: 10.0
+    numerical_aperture: 0.4
+    working_distance: 2.2 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 20x_air
+    manufacturer: Leica Microsystems
+    model: HC PL APO 20x/0.7 CS
+    magnification: 20.0
+    numerical_aperture: 0.7
+    working_distance: 0.59 mm
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 20x_multi
+    manufacturer: Leica Microsystems
+    model: HC PL APO 20x/0.7 Lbd bl
+    magnification: 20.0
+    numerical_aperture: 0.7
+    working_distance: 0.26 mm
+    immersion: multi
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - multi_immersion
+    notes: Water, glycerol or oil immersion (as listed on the wiki).
+    url: ''
+  - id: 63x_water
+    manufacturer: Leica Microsystems
+    model: HCX PL APO 63x/1.2 W Corr
+    magnification: 63.0
+    numerical_aperture: 1.2
+    working_distance: 0.22 mm
+    immersion: water
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - correction_collar
+    notes: ''
+    url: ''
+  - id: 63x_glycerol
+    manufacturer: Leica Microsystems
+    model: HCX PL APO 63x/1.30 Corr CS
+    magnification: 63.0
+    numerical_aperture: 1.3
+    working_distance: 0.28 mm
+    immersion: glycerol
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - correction_collar
+    notes: ''
+    url: ''
+  sources:
+  - id: coolled_pe300_ultra
+    kind: led
+    manufacturer: CoolLED
+    model: pE-300ultra
+    role: excitation
+    notes: Listed on the wiki as "CoolLED pe-300 ultra MB for Aurox Clarity". LED wavelengths not stated.
+    url: https://www.coolled.com/products/pe-300ultra/
+  - id: leica_el6000
+    kind: metal_halide
+    manufacturer: Leica Microsystems
+    model: EL 6000
+    role: excitation
+    notes: Listed on the wiki as the metal halide light source "for eyes". Its light path to the eyepieces is not documented.
+    url: ''
+  optical_path_elements:
+  - id: filter_cubes
+    name: Filter cubes
+    stage_role: cube
+    element_type: turret
+    selection_mode: exclusive
+    notes: Cube names, codes and excitation/emission bands as listed on the wiki; dichroics not stated. FPbase https://www.fpbase.org/microscope/Y4bR3ecT7cAH5CD6mq6ihL/
+    positions:
+      Pos_1:
+        name: DAPI-LED
+        component_type: filter_cube
+        product_code: CC00401
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 392
+          width_nm: 23
+        emission_filter:
+          component_type: bandpass
+          center_nm: 447
+          width_nm: 60
+      Pos_2:
+        name: FITC
+        component_type: filter_cube
+        product_code: CC00302
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 482
+          width_nm: 18
+        emission_filter:
+          component_type: bandpass
+          center_nm: 525
+          width_nm: 45
+      Pos_3:
+        name: DsRed-LED
+        component_type: filter_cube
+        product_code: CC00403
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 554
+          width_nm: 23
+        emission_filter:
+          component_type: bandpass
+          center_nm: 609
+          width_nm: 54
+      Pos_4:
+        name: Cy5-LED
+        component_type: filter_cube
+        product_code: CC00408
+        excitation_filter:
+          component_type: bandpass
+          center_nm: 635
+          width_nm: 18
+        emission_filter:
+          component_type: bandpass
+          center_nm: 680
+          width_nm: 42
+  endpoints: []
+light_paths:
+- id: confocal_spinning_disk
+  route_type: confocal_spinning_disk
+  imaging_modes:
+  - confocal_spinning_disk
+  illumination_sequence:
+  - source_id: coolled_pe300_ultra
+  - optical_path_element_id: filter_cubes
+  detection_sequence:
+  - optical_path_element_id: filter_cubes
+  - endpoint_id: orca_flash4_v2
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes:
+  - widefield_fluorescence
+  illumination_sequence:
+  - source_id: coolled_pe300_ultra
+  - optical_path_element_id: filter_cubes
+  detection_sequence:
+  - optical_path_element_id: filter_cubes
+  - endpoint_id: orca_flash4_v2

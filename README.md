@@ -58,7 +58,7 @@ The experiment-planning page provides a structured inventory export that can be 
 - `docs/ledger_gaps.md` — generated list of the facts the instrument records do not yet hold, and the questions they raise for facility staff.
 - `docs/light_path_model.md` — canonical light-path model: generated field, validation, and DTO reference plus the authored semantics.
 - `docs/objective_pool.md` — objective catalogue source boundaries and maintenance notes.
-- `docs/portability.md` — what another facility must edit to reuse this project.
+- `docs/portability.md` — what another facility must edit to reuse this project, and how several units share one repository with `--root`.
 - `docs/planning_grounding.md` — what the planning export establishes, and how to check an assistant's answer.
 
 Compatibility entry points such as `scripts/validate.py` and `scripts/dashboard_builder.py` remain available for existing workflows.
@@ -199,10 +199,17 @@ For CI/policy work, use the strict build:
 PYTHONPATH=. python scripts/dashboard_builder.py --strict
 ```
 
-Serve the generated site:
+Serve the generated site at http://127.0.0.1:8000/ (no GitHub push needed):
 
 ```bash
 mkdocs serve
+```
+
+For a unit kept in its own site directory (see "Several sites in one repository" in `docs/portability.md`), pass `--root` to the builder and point MkDocs at that site's generated config:
+
+```bash
+PYTHONPATH=. python scripts/dashboard_builder.py --strict --root sites/<unit>
+mkdocs serve -f sites/<unit>/mkdocs.yml
 ```
 
 Regenerate starter templates after policy/schema changes with:

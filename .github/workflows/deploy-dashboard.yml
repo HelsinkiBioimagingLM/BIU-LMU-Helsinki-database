@@ -3,26 +3,28 @@ on:
   push:
     branches: ["main", "master"]
     paths:
-      - "schema/objective_pool.schema.json"
-      - "facility.yaml"
-      - "docs/**"
+      - "sites/**"
+      # Kept because upstream tests require it; an upstream inventory change
+      # only causes a redeploy.
       - "inventory/**"
-      - "instruments/**"
-      - "qc/**"
-      - "maintenance/**"
       - "vocab/**"
       - "schema/**"
       - "scripts/**"
       - "assets/**"
-      - "site_static/**"
       - "overrides/**"
-      - "LICENSE*"
       - "templates/**"
-      - "mkdocs.yml"
+      - "LICENSE*"
       - "requirements.txt"
       - "requirements-docs.txt"
       - ".github/workflows/deploy-dashboard.yml"
   workflow_dispatch:
+
+# Helsinki fork: publishes the LMU and BIU sites (sites/<unit>/) as subfolders of
+# one GitHub Pages site. The AIC-Turku records at the repository root are kept
+# for upstream merges but are not built or published here.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 permissions:
   contents: read      # Allows checkout of the repo
@@ -59,26 +61,30 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-docs.txt
 
-      - name: Run dashboard builder
-        # facility.public_site_url is the authored site URL. Do not override it
-        # here: a fork may use a GitHub Pages custom domain or another public URL.
-        run: python scripts/dashboard_builder.py --strict
+      - name: Build the unit sites
+        # facility.public_site_url in sites/<unit>/facility.yaml is the authored
+        # site URL; it must match the subfolder each site is published to.
+        run: |
+          mkdir -p site
+          cp sites/index.html site/index.html
+          for unit in lmu biu; do
+            python -m scripts.dashboard_builder --strict --root "sites/$unit"
+            mkdocs build --strict -f "sites/$unit/mkdocs.yml" -d "$PWD/site/$unit"
+            python scripts/enrich_sitemap_images.py --mkdocs "sites/$unit/mkdocs.yml" --site "site/$unit"
+          done
 
-      - name: Generate Audit PDFs
-        run: python scripts/generate_audit_pdfs.py
+      - name: Generate audit PDFs
+        run: |
+          for unit in lmu biu; do
+            python -m scripts.generate_audit_pdfs --root "sites/$unit"
+          done
 
       - name: Upload audit report artifacts
         uses: actions/upload-artifact@v4
         with:
           name: microscope-audit-reports
-          path: audit_reports/
+          path: sites/*/audit_reports/
           retention-days: 30
-
-      - name: Build MkDocs
-        run: mkdocs build --strict
-
-      - name: Enrich sitemap with primary images
-        run: python scripts/enrich_sitemap_images.py
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -88,7 +94,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-      - name: Notify IndexNow
-        continue-on-error: true
-        run: python scripts/submit_indexnow.py --sitemap site/sitemap.xml --key-file site_static/9f4a2c7e16b8d0e3c5a7f9b1d2e4c6a8.txt

@@ -7,6 +7,7 @@ from typing import Any
 from scripts.validation.io import _is_non_empty_string, _load_yaml
 from scripts.validation.model import EventPolicy, InstrumentPolicy, PolicyRule, ResolvedNode
 from scripts.validation.vocabulary import Vocabulary
+from scripts.site_root import shared_path
 
 
 def load_policy(policy_path: Path) -> tuple[dict[str, Any] | None, str | None]:
@@ -19,7 +20,7 @@ def load_policy(policy_path: Path) -> tuple[dict[str, Any] | None, str | None]:
 def _load_instrument_policy(
     policy_path: Path = Path('instrument_metadata_policy.yaml'),
 ) -> tuple[InstrumentPolicy | None, str | None]:
-    candidate_paths = [policy_path, Path('schema/instrument_policy.yaml')]
+    candidate_paths = [policy_path, shared_path('schema/instrument_policy.yaml')]
     selected: Path | None = None
     payload: dict[str, Any] | None = None
 

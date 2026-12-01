@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator, FormatChecker
 from ruamel.yaml import YAML
+from scripts.site_root import CODE_ROOT
 
 
 class ObjectivePoolError(ValueError):
@@ -20,7 +21,9 @@ class ObjectivePoolError(ValueError):
 
 
 def pool_schema(repo_root: Path) -> dict:
-    return json.loads((repo_root / "schema/objective_pool.schema.json").read_text(encoding="utf-8"))
+    local = repo_root / "schema/objective_pool.schema.json"
+    path = local if local.exists() else CODE_ROOT / "schema/objective_pool.schema.json"
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def validate_pool(data: object, schema: dict) -> None:

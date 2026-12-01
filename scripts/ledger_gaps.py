@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,7 @@ from typing import Any
 import yaml
 
 from scripts.lightpath.spectral_ops import is_fluorescence_band_position
+from scripts.site_root import add_root_argument, enter_site_root
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_PATH = REPO_ROOT / "docs" / "ledger_gaps.md"
@@ -113,15 +115,15 @@ def holder_cannot_serve_route(element: dict[str, Any]) -> bool:
     )
 
 
-def instrument_files() -> list[Path]:
-    active = sorted((REPO_ROOT / "instruments").glob("*.yaml"))
-    retired = sorted((REPO_ROOT / "instruments" / "retired").glob("*.yaml"))
+def instrument_files(root: Path = REPO_ROOT) -> list[Path]:
+    active = sorted((root / "instruments").glob("*.yaml"))
+    retired = sorted((root / "instruments" / "retired").glob("*.yaml"))
     return [path for path in active + retired if "Test_Scope" not in path.name]
 
 
-def collect_gaps() -> dict[str, dict[str, list[str]]]:
+def collect_gaps(root: Path = REPO_ROOT) -> dict[str, dict[str, list[str]]]:
     gaps: dict[str, dict[str, list[str]]] = collections.defaultdict(lambda: collections.defaultdict(list))
-    for path in instrument_files():
+    for path in instrument_files(root):
         record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         identity = record.get("instrument") or {}
         name = clean(identity.get("display_name")) or path.stem
@@ -299,7 +301,7 @@ SECTIONS: list[tuple[str, str, str]] = [
 ]
 
 
-def render(gaps: dict[str, dict[str, list[str]]]) -> str:
+def render(gaps: dict[str, dict[str, list[str]]], root: Path = REPO_ROOT) -> str:
     total = sum(len(items) for section in gaps.values() for items in section.values())
     lines = [
         "# Open ledger questions",
@@ -315,7 +317,7 @@ def render(gaps: dict[str, dict[str, list[str]]]) -> str:
         "applicable, recording that explicitly is better than leaving it blank, because",
         "the tools can then stop asking.",
         "",
-        f"**{total} open questions across {len(instrument_files())} records.**",
+        f"**{total} open questions across {len(instrument_files(root))} records.**",
         "",
         "Regenerate with `python -m scripts.ledger_gaps` after changing any instrument",
         "ledger; `python -m scripts.ledger_gaps --check` fails when this file is stale.",
@@ -349,20 +351,24 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true",
                         help="Fail if docs/ledger_gaps.md no longer matches the instrument records.")
+    add_root_argument(parser)
     args = parser.parse_args()
+    # Each site keeps its own list of questions for its own staff.
+    root = enter_site_root(args.root) if args.root is not None else REPO_ROOT
+    output_path = root / "docs" / "ledger_gaps.md"
 
-    output = render(collect_gaps())
+    output = render(collect_gaps(root), root)
     if args.check:
-        existing = OUTPUT_PATH.read_text(encoding="utf-8") if OUTPUT_PATH.exists() else ""
+        existing = output_path.read_text(encoding="utf-8") if output_path.exists() else ""
         if existing != output:
-            print(f"{OUTPUT_PATH.relative_to(REPO_ROOT)} is out of date.")
-            print("Run `python -m scripts.ledger_gaps` and commit the result.")
+            print(f"{os.path.relpath(output_path)} is out of date.")
+            print("Run `python -m scripts.ledger_gaps` (with the same --root) and commit the result.")
             return 1
         return 0
 
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(output, encoding="utf-8")
-    print(f"Generated {OUTPUT_PATH.relative_to(REPO_ROOT)}")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(output, encoding="utf-8")
+    print(f"Generated {os.path.relpath(output_path)}")
     return 0
 
 

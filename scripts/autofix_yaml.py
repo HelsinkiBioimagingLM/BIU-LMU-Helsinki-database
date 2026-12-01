@@ -19,6 +19,7 @@ from scripts.validation.io import _iter_yaml_files, _load_yaml
 from scripts.validation.model import EventPolicy, InstrumentPolicy, PolicyRule
 from scripts.validation.policy import _load_event_policy, _load_instrument_policy, _resolve_path_nodes
 from scripts.validation.vocabulary import Vocabulary
+from scripts.site_root import CODE_ROOT, add_root_argument, enter_site_root
 
 
 @dataclass
@@ -41,16 +42,22 @@ def _rule_pairs_from_event(policy: EventPolicy) -> list[tuple[str, str]]:
     return [(rule['path'], rule['vocab']) for rule in policy.field_rules if isinstance(rule.get('path'), str) and isinstance(rule.get('vocab'), str)]
 
 
+def _shared(base: Path, relative: str) -> Path:
+    """The site's own schema/vocab copy if present, else the repository's shared one."""
+    local = base / relative
+    return local if local.exists() else CODE_ROOT / relative
+
+
 def build_specs(base: Path) -> list[AutofixSpec]:
-    instrument_policy, instrument_error = _load_instrument_policy(base / 'schema' / 'instrument_policy.yaml')
+    instrument_policy, instrument_error = _load_instrument_policy(_shared(base, 'schema/instrument_policy.yaml'))
     if instrument_error is not None or instrument_policy is None:
         raise RuntimeError(instrument_error or 'Could not load instrument policy.')
-    specs = [AutofixSpec(base / 'instruments', Vocabulary(base / 'vocab', vocab_registry=instrument_policy.vocab_registry), _rule_pairs_from_instrument(instrument_policy), [])]
+    specs = [AutofixSpec(base / 'instruments', Vocabulary(_shared(base, 'vocab'), vocab_registry=instrument_policy.vocab_registry), _rule_pairs_from_instrument(instrument_policy), [])]
     for target, policy_name in (('qc/sessions', 'QC_policy.yaml'), ('maintenance/events', 'maintenance_policy.yaml')):
-        policy, error = _load_event_policy(base / 'schema' / policy_name)
+        policy, error = _load_event_policy(_shared(base, f'schema/{policy_name}'))
         if error is not None or policy is None:
             raise RuntimeError(error or f'Could not load {policy_name}.')
-        specs.append(AutofixSpec(base / target, Vocabulary(base / 'vocab', vocab_registry=policy.vocab_registry), _rule_pairs_from_event(policy), list(policy.legacy_and_migration_rules)))
+        specs.append(AutofixSpec(base / target, Vocabulary(_shared(base, 'vocab'), vocab_registry=policy.vocab_registry), _rule_pairs_from_event(policy), list(policy.legacy_and_migration_rules)))
     return specs
 
 
@@ -135,6 +142,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description='Conservative vocabulary autofixer')
     parser.add_argument('--write', action='store_true', help='Apply rewrite-safe lexical synonyms and policy-declared migrations.')
     parser.add_argument('--check', action='store_true', help='Explicit spelling for the default read-only mode.')
+    add_root_argument(parser)
     args = parser.parse_args(argv)
     if args.write and args.check:
         parser.error('--write and --check are mutually exclusive')
@@ -156,6 +164,7 @@ def _validate_repository_after_write() -> None:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    enter_site_root(args.root)
     base = get_base_path()
     changed_files: list[Path] = []
     total_replacements = 0

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "default_rights_status": "copyrighted",
+    "default_reuse": "permission_required",
+    "default_notice": "Copyright holder not recorded",
+    "note": "The site build enumerates every shipped image. Do not infer a photographer or copyright holder from filenames, instrument names, repository ownership, or EXIF data. When known, record a person-specific notice such as © Person Name. Missing attribution does not grant reuse permission."
+  },
+  "images": [
+    {
+      "path": "assets/images/scope-andor-dragonfly-505.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/confocal-and-multiphoton-microscopes",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/uncropped_image/s3/media-image/Andor_Dragonfly_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-evos.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/widefield-microscopes",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/uncropped_image/s3/media-image/EVOS_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-ge-deltavision-omx-sr.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/super-resolution",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/16_10_xl_2x/s3/media-image/OMX_3_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-lavision-ultramicroscope-ii.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/light-sheet-microscopes",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/s3fs-public/migrated-generic-group-long-pages/body-images/101768-lavision_microscope.jpg), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-leica-stellaris-8-falcon-dls.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/confocal-and-multiphoton-microscopes",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/16_10_xl_2x/s3/media-image/Leica_Stellaris_8_FALCON_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-leica-tcs-sp8-x.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/confocal-and-multiphoton-microscopes",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/uncropped_image/s3/media-image/Leica_SP8_X_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-leica-thunder-3d-cell-culture.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/widefield-microscopes",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/16_10_xl_2x/s3/media-image/Leica_Thunder_3D_Cell_Culture_2_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-leica-thunder-model-organism.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/widefield-microscopes",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/16_10_xl_2x/s3/media-image/Leica_Thunder_Stereo_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-molecular-devices-imagexpress-pico.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/high-content-screening",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/16_10_xl_2x/s3/media-image/ImageXpress_Pico_2_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-nikon-ti-e-optogenetics.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/widefield-microscopes",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/uncropped_image/s3/media-image/Nikon_Ti-E_Optogenetics_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-zeiss-axio-imager-1.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/widefield-microscopes",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/uncropped_image/s3/media-image/AxioImager1_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-zeiss-axio-imager-2-apotome.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/widefield-microscopes",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/uncropped_image/s3/media-image/AxioImager2_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    },
+    {
+      "path": "assets/images/scope-zeiss-lsm-880.jpg",
+      "copyright_holder": null,
+      "rights_status": "copyrighted",
+      "reuse": "permission_required",
+      "source_url": "https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/confocal-and-multiphoton-microscopes",
+      "note": "Instrument photo from the BIU instruments page on helsinki.fi (file https://www.helsinki.fi/assets/drupal/styles/uncropped_image/s3/media-image/LSM880_user_1920_1200.jpg.webp), resized and converted to JPEG. Photographer not recorded; the page footer reads © University of Helsinki 2026."
+    }
+  ]
+}

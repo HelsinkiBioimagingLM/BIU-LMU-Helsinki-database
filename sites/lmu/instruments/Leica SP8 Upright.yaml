@@ -1,0 +1,231 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Point%20scanning%20confocal/Leica%20SP8%20Upright/
+#         (last modified 2024/02/01)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/lmu/instruments/confocal-microscopes
+instrument:
+  display_name: Leica SP8 Upright
+  instrument_id: scope-leica-tcs-sp8-upright
+  manufacturer: Leica Microsystems
+  model: TCS SP8
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: upright
+  ocular_availability: unknown
+  location: Room 2036b
+  notes: >-
+    Fully motorized upright Leica DM6 stand; four laser lines and three detectors
+    (helsinki.fi). No environmental control. Suited to large plant tissue imaged in a dish;
+    lacks the high-magnification water objective often used for Arabidopsis. The
+    transmitted-light detector is listed but the transmitted-light source and path are not
+    documented.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/LMU/Light%20Microscopy%20Unit/Microscopes/Point%20scanning%20confocal/Leica%20SP8%20Upright/
+capabilities:
+  imaging_modes:
+  - confocal_point
+  contrast_methods: []
+  readouts: []
+  workflows: []
+  assay_operations: []
+  non_optical: []
+modules:
+- type: motorized_stage
+  manufacturer: ''
+  model: ''
+  notes: Motorized xy-stage.
+  url: ''
+software_status: documented
+software:
+- role: acquisition
+  name: Leica LAS X
+  version: 3.5.7
+  developer: Leica Microsystems
+  notes: Wiki lists LAS X 3.5.2 (11.7.2019), 3.5.6 (10.12.2019) and 3.5.7 (19.11.2020).
+  url: ''
+hardware:
+  scanner:
+    type: ''
+    notes: Scanner type not stated on the wiki.
+    url: ''
+  stages:
+  - type: xy_motorized
+    manufacturer: ''
+    model: ''
+  - type: other
+    manufacturer: Leica Microsystems
+    model: Super Z Galvo type S
+  detectors:
+  - id: pmt_1
+    kind: pmt
+    manufacturer: Leica Microsystems
+    model: PMT
+    notes: One of three PMTs.
+    url: ''
+  - id: pmt_2
+    kind: pmt
+    manufacturer: Leica Microsystems
+    model: PMT
+    notes: One of three PMTs.
+    url: ''
+  - id: pmt_3
+    kind: pmt
+    manufacturer: Leica Microsystems
+    model: PMT
+    notes: One of three PMTs.
+    url: ''
+  - id: transmitted_detector
+    kind: ''
+    manufacturer: Leica Microsystems
+    model: Transmitted-light detector
+    notes: Detector type, transmitted-light source and path not documented.
+    url: ''
+  objectives:
+  - id: 5x_air
+    manufacturer: Leica Microsystems
+    model: HCX PL Fluotar 5x/0.15
+    magnification: 5.0
+    numerical_aperture: 0.15
+    immersion: air
+    correction: plan_fluorite
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 10x_air
+    manufacturer: Leica Microsystems
+    model: HC PL APO 10x/0.4 CS2
+    magnification: 10.0
+    numerical_aperture: 0.4
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 20x_air
+    manufacturer: Leica Microsystems
+    model: HC PL APO 20x/0.75 CS2
+    magnification: 20.0
+    numerical_aperture: 0.75
+    immersion: air
+    correction: plan_apochromat
+    is_installed: true
+    specialties: []
+    notes: ''
+    url: ''
+  - id: 20x_multi
+    manufacturer: Leica Microsystems
+    model: HC PL APO 20x/0.75 IMM CORR CS2
+    magnification: 20.0
+    numerical_aperture: 0.75
+    immersion: multi
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - multi_immersion
+    - correction_collar
+    notes: Water, glycerol or oil immersion (as listed on the wiki).
+    url: ''
+  - id: 25x_water_dipping
+    manufacturer: Leica Microsystems
+    model: HC Fluotar L 25x/0.95 VisIR
+    magnification: 25.0
+    numerical_aperture: 0.95
+    immersion: dipping
+    correction: fluorite
+    is_installed: true
+    specialties:
+    - water_dipping
+    notes: helsinki.fi calls it "the 25X 0.95 NA dipping water objective"; the wiki lists water immersion.
+    url: ''
+  - id: 63x_glycerol
+    manufacturer: Leica Microsystems
+    model: HC PL APO 63x/1.30 GLYC CORR CS2
+    magnification: 63.0
+    numerical_aperture: 1.3
+    immersion: glycerol
+    correction: plan_apochromat
+    is_installed: true
+    specialties:
+    - correction_collar
+    notes: ''
+    url: ''
+  sources:
+  - id: laser_405
+    kind: laser
+    technology: diode
+    role: excitation
+    manufacturer: ''
+    model: 405 nm diode (UV)
+    wavelength_nm: 405
+    power: 50 mW
+    notes: Directly modulated (wiki).
+    url: ''
+  - id: laser_488
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 488 nm (Blue)
+    wavelength_nm: 488
+    power: ''
+    notes: ''
+    url: ''
+  - id: laser_552
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 552 nm (Lime)
+    wavelength_nm: 552
+    power: ''
+    notes: ''
+    url: ''
+  - id: laser_638
+    kind: laser
+    role: excitation
+    manufacturer: ''
+    model: 638 nm (Red)
+    wavelength_nm: 638
+    power: ''
+    notes: ''
+    url: ''
+  optical_path_elements:
+  - id: detection_splitting
+    name: Emission routing to PMTs (not documented)
+    stage_role: splitter
+    element_type: splitter
+    selection_mode: multiple
+    supported_branch_modes:
+    - selected
+    notes: >-
+      Stands for the optics that route emission to the three PMTs. The wiki lists no main
+      beam splitter or emission optics; this element records the fork, not a known component.
+  endpoints: []
+light_paths:
+- id: confocal_point
+  route_type: confocal_point
+  imaging_modes:
+  - confocal_point
+  illumination_sequence:
+  - source_id: laser_405
+  - source_id: laser_488
+  - source_id: laser_552
+  - source_id: laser_638
+  detection_sequence:
+  - optical_path_element_id: detection_splitting
+  - branches:
+      selection_mode: multiple
+      items:
+      - branch_id: to_pmt_1
+        label: To PMT 1
+        mode: selected
+        sequence:
+        - endpoint_id: pmt_1
+      - branch_id: to_pmt_2
+        label: To PMT 2
+        mode: selected
+        sequence:
+        - endpoint_id: pmt_2
+      - branch_id: to_pmt_3
+        label: To PMT 3
+        mode: selected
+        sequence:
+        - endpoint_id: pmt_3

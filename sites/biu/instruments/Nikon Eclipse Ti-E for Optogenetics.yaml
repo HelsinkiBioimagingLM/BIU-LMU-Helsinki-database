@@ -1,0 +1,102 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Widefield%20microscopy/#HNikonEcADlipseTi-E
+#         (page last modified 2026/11/09)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/widefield-microscopes
+instrument:
+  display_name: Nikon Eclipse Ti-E for Optogenetics
+  instrument_id: scope-nikon-ti-e-optogenetics
+  manufacturer: Nikon
+  model: Eclipse Ti-E
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room B115a1
+  notes: >-
+    Fully motorized inverted widefield microscope for fluorescence and transmitted light
+    with full environmental chamber, Perfect Focus System and Lumencor Spectra X light
+    engine (six solid-state sources; per-line wavelengths not stated). NIS-Elements modules
+    for 2-channel ratio imaging, fast imaging and high-content screening. "Optogenetics" is
+    in the helsinki.fi name only; no optogenetics hardware is described. Filter cubes are
+    used with separate excitation and/or emission filter wheels; combinations are in the
+    system settings. The transmitted-light source is not documented. Wiki maintenance log -
+    new Okolab Touch control unit (10.2.2022); 40x Plan Fluor 0.75 switched to the Ph2
+    version (23.11.2022); motorized stage exchanged to a Nikon model (3.5.2023); CO2 feed
+    calibrated (24.5.2023); external emission filter wheel removed (2.9.2024).
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Widefield%20microscopy/#HNikonEcADlipseTi-E
+capabilities:
+  imaging_modes: [widefield_fluorescence]
+  contrast_methods: []
+  readouts: []
+  workflows: [live_cell_imaging, high_content_screening]
+  assay_operations: []
+  non_optical: []
+modules:
+- {type: hardware_autofocus, manufacturer: Nikon, model: Perfect Focus System, notes: '', url: ''}
+- {type: incubation, manufacturer: Okolab, model: Bold Line, notes: 'Full environmental chamber; new Touch control unit 10.2.2022.', url: ''}
+- {type: motorized_stage, manufacturer: Nikon, model: '', notes: Exchanged to a Nikon model 3.5.2023., url: ''}
+software_status: documented
+software:
+- {role: acquisition, name: NIS-Elements Advanced Research, version: '', developer: Nikon, notes: With 6D image acquisition and JOBS high-content modules; version not stated., url: ''}
+hardware:
+  scanner: {type: none, notes: '', url: ''}
+  hardware_autofocus: {is_installed: true, type: ''}
+  stages:
+  - {type: xy_motorized, manufacturer: Nikon, model: ''}
+  detectors:
+  - {id: orca_flash4_v2, kind: scmos, manufacturer: Hamamatsu, model: ORCA-Flash4.0 V2, notes: Monochrome; fluorescence., url: ''}
+  objectives:
+  - {id: 4x_air, manufacturer: Nikon, model: Plan Fluor 4x/0.13 PhL, magnification: 4.0, numerical_aperture: 0.13, working_distance: 16.5 mm, immersion: air, correction: plan_fluorite, is_installed: true, specialties: [phase], notes: Not PFS compatible., url: ''}
+  - {id: 10x_air, manufacturer: Nikon, model: Plan Fluor 10x/0.30 Ph1, magnification: 10.0, numerical_aperture: 0.3, working_distance: 16.0 mm, immersion: air, correction: plan_fluorite, is_installed: true, specialties: [phase], notes: PFS compatible., url: ''}
+  - {id: 20x_air, manufacturer: Nikon, model: Plan Apo λ 20x/0.75 Ph2, magnification: 20.0, numerical_aperture: 0.75, working_distance: 1.0 mm, immersion: air, correction: plan_apochromat, is_installed: true, specialties: [phase], notes: PFS compatible., url: ''}
+  - {id: 40x_air, manufacturer: Nikon, model: Plan Fluor 40x/0.75 Ph2, magnification: 40.0, numerical_aperture: 0.75, working_distance: 0.66 mm, immersion: air, correction: plan_fluorite, is_installed: true, specialties: [phase], notes: PFS compatible. Ph2 version since 23.11.2022., url: ''}
+  - {id: 60x_oil, manufacturer: Nikon, model: Plan Apo λ 60x/1.40 Oil, magnification: 60.0, numerical_aperture: 1.4, working_distance: 0.13 mm, immersion: oil, correction: plan_apochromat, is_installed: true, specialties: [], notes: PFS compatible., url: ''}
+  - {id: 100x_oil, manufacturer: Nikon, model: Plan Apo VC 100x/1.40 Oil, magnification: 100.0, numerical_aperture: 1.4, working_distance: 0.13 mm, immersion: oil, correction: plan_apochromat, is_installed: true, specialties: [], notes: PFS compatible., url: ''}
+  - {id: 40x_oil_on_request, manufacturer: Nikon, model: S Fluor 40x/1.30 Oil, magnification: 40.0, numerical_aperture: 1.3, working_distance: 0.22 mm, immersion: oil, correction: fluorite, is_installed: false, specialties: [], notes: Available on request; PFS compatible., url: ''}
+  sources:
+  - {id: spectra_x, kind: led, role: excitation, manufacturer: Lumencor, model: Spectra X, notes: Six solid-state sources across the visible range; per-line wavelengths not stated., url: ''}
+  optical_path_elements:
+  - id: filter_cubes
+    name: Filter cubes
+    stage_role: cube
+    element_type: turret
+    selection_mode: exclusive
+    notes: Positions as listed on the wiki ("mirror" = dichroic). Quad and triple sets have no stated bands.
+    positions:
+      Pos_1: {name: Quad (DAPI-GFP-TxRed-Cy5), component_type: filter_cube}
+      Pos_2:
+        name: LED-DAPI-A
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 392, width_nm: 23}
+        dichroic: {component_type: dichroic, cut_on_nm: 409}
+        emission_filter: {component_type: bandpass, center_nm: 447, width_nm: 60}
+      Pos_3:
+        name: LED-FITC-A
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 474, width_nm: 27}
+        dichroic: {component_type: dichroic, cut_on_nm: 495}
+        emission_filter: {component_type: bandpass, center_nm: 525, width_nm: 45}
+      Pos_4:
+        name: TxRed-4040C
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 562, width_nm: 40}
+        dichroic: {component_type: dichroic, cut_on_nm: 593}
+        emission_filter: {component_type: bandpass, center_nm: 624, width_nm: 40}
+      Pos_5:
+        name: LED-Cy5-A
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 635, width_nm: 18}
+        dichroic: {component_type: dichroic, cut_on_nm: 652}
+        emission_filter: {component_type: bandpass, center_nm: 680, width_nm: 42}
+      Pos_6: {name: Triple (CFP-YFP-mCherry), component_type: filter_cube}
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes: [widefield_fluorescence]
+  illumination_sequence:
+  - source_id: spectra_x
+  - optical_path_element_id: filter_cubes
+  detection_sequence:
+  - optical_path_element_id: filter_cubes
+  - endpoint_id: orca_flash4_v2
