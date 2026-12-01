@@ -186,3 +186,21 @@ def test_every_imported_row_is_grounded_in_the_preserved_source_text():
             assert match, item['id']
             assert float(match[1]) == item['magnification']
             assert match[2] == item['numerical_aperture_text']
+
+
+def test_facility_without_spare_pool_is_valid():
+    """docs/portability.md: a facility with no spare pool needs only empty lists."""
+    data = {
+        "schema_version": 1,
+        "source": {
+            "file_name": "none recorded",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "compiled_by": "not recorded",
+            "date_text": "not recorded",
+            "date_iso": None,
+            "working_distance_unit": None,
+        },
+        "families": [],
+        "items": [],
+    }
+    validate_pool(data, pool_schema(ROOT))
