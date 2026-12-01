@@ -1,0 +1,87 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Light%20sheet%20microscopes/
+#         (page last modified 2025/07/23)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/light-sheet-microscopes
+instrument:
+  display_name: LaVision Biotec Ultramicroscope II
+  instrument_id: scope-lavision-ultramicroscope-ii
+  manufacturer: LaVision BioTec
+  model: Ultramicroscope II
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: ''
+  ocular_availability: unknown
+  location: Room B504b
+  notes: >-
+    Light-sheet microscope for fluorescence imaging of cleared samples in aqueous buffers
+    and organic solvents, with environmental chamber (details not stated). Optical zoom
+    1.26x to 12.6x (zoom/pixel-size chart on the wiki). Sample size up to
+    30 mm x 30 mm x 15 mm. Detection objectives are not stated. Filter pairs are listed as
+    excitation/emission sets.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Light%20sheet%20microscopes/
+capabilities:
+  imaging_modes: [light_sheet]
+  contrast_methods: []
+  readouts: []
+  workflows: []
+  assay_operations: []
+  non_optical: []
+modules: []
+software_status: unknown
+software: []
+hardware:
+  scanner: {type: '', light_sheet_type: '', notes: '', url: ''}
+  detectors:
+  - {id: andor_neo_55, kind: scmos, manufacturer: Andor, model: Neo 5.5-CL3, notes: '', url: ''}
+  objectives: []
+  sources:
+  - {id: superk_extreme, kind: supercontinuum, technology: supercontinuum, role: excitation, manufacturer: NKT Photonics, model: SuperK EXTREME, power: '', notes: High-power supercontinuum white light laser (wiki); wavelength range not stated., url: ''}
+  optical_path_elements:
+  - id: filter_sets
+    name: Excitation/emission filter sets
+    stage_role: cube
+    element_type: selector
+    selection_mode: exclusive
+    notes: Excitation/emission pairs as listed on the wiki; mechanism and dichroics not stated.
+    positions:
+      Pos_1:
+        name: 470/30 - 525/50
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 470, width_nm: 30}
+        emission_filter: {component_type: bandpass, center_nm: 525, width_nm: 50}
+      Pos_2:
+        name: 560/40 - 620/60
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 560, width_nm: 40}
+        emission_filter: {component_type: bandpass, center_nm: 620, width_nm: 60}
+      Pos_3:
+        name: 595/20 - 625/30
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 595, width_nm: 20}
+        emission_filter: {component_type: bandpass, center_nm: 625, width_nm: 30}
+      Pos_4:
+        name: 630/30 - 680/30
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 630, width_nm: 30}
+        emission_filter: {component_type: bandpass, center_nm: 680, width_nm: 30}
+      Pos_5:
+        name: 775/50 - 845/55
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 775, width_nm: 50}
+        emission_filter: {component_type: bandpass, center_nm: 845, width_nm: 55}
+      Pos_6:
+        name: 775/50 - 805LP
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 775, width_nm: 50}
+        emission_filter: {component_type: longpass, cut_on_nm: 805}
+  endpoints: []
+light_paths:
+- id: light_sheet
+  route_type: light_sheet
+  imaging_modes: [light_sheet]
+  illumination_sequence:
+  - source_id: superk_extreme
+  - optical_path_element_id: filter_sets
+  detection_sequence:
+  - optical_path_element_id: filter_sets
+  - endpoint_id: andor_neo_55

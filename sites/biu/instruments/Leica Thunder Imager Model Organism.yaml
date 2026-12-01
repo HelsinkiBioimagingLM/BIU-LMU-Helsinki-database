@@ -1,0 +1,101 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Widefield%20microscopy/#HLeicaThunderImagerModelOrganism
+#         (page last modified 2026/11/09)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/widefield-microscopes
+instrument:
+  display_name: Leica Thunder Imager Model Organism
+  instrument_id: scope-leica-thunder-model-organism
+  manufacturer: Leica Microsystems
+  model: THUNDER Imager Model Organism
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: stereo
+  ocular_availability: unknown
+  location: Room A123b
+  notes: >-
+    Leica M 205 FCA stereo microscope with THUNDER computational clearing, motorized stage
+    and stage-top incubator for live imaging of whole organisms (Drosophila, C. elegans,
+    zebrafish, plants, mice). Apochromatic 16:1 zoom; 10x oculars. Holds 4 filters at a
+    time, or 3 fluorescence filters plus an empty position for transmitted light; five are
+    listed. Transmitted light also offers "Rotterman contrast" (as written on the wiki),
+    which has no vocabulary term and is recorded here only.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Widefield%20microscopy/#HLeicaThunderImagerModelOrganism
+capabilities:
+  imaging_modes: [widefield_fluorescence]
+  contrast_methods: [transmitted_brightfield, darkfield]
+  readouts: []
+  workflows: [live_cell_imaging]
+  assay_operations: []
+  non_optical: []
+modules:
+- {type: motorized_stage, manufacturer: '', model: '', notes: '', url: ''}
+- {type: incubation, manufacturer: '', model: Stage-top incubator, notes: '', url: ''}
+software_status: documented
+software:
+- {role: acquisition, name: Leica LAS X, version: '', developer: Leica Microsystems, notes: With LAS X Navigator and LAS X Thunder; version not stated., url: ''}
+hardware:
+  scanner: {type: none, notes: '', url: ''}
+  stages:
+  - {type: xy_motorized, manufacturer: '', model: ''}
+  magnification_changers:
+  - {manufacturer: Leica Microsystems, model: Apochromatic 16:1 zoom (M 205 FCA), magnification: '', notes: Zoom range factor 16:1., url: ''}
+  detectors:
+  - {id: leica_k5, kind: scmos, manufacturer: Leica Microsystems, model: K5, notes: Monochrome., url: ''}
+  objectives:
+  - {id: 1x_planapo, manufacturer: Leica Microsystems, model: PlanApo 1x, magnification: 1.0, numerical_aperture: '', immersion: air, correction: plan_apochromat, is_installed: true, specialties: [], notes: Stereo objective; NA not stated., url: ''}
+  - {id: 5x_fluocombi, manufacturer: Leica Microsystems, model: FluoCombi III HR 5x, magnification: 5.0, numerical_aperture: '', immersion: '', correction: '', is_installed: true, specialties: [], notes: NA and immersion not stated., url: ''}
+  sources:
+  - {id: leica_led3, kind: led, role: excitation, manufacturer: Leica Microsystems, model: LED3, notes: Fluorescence light source; wavelengths not stated., url: ''}
+  - {id: leica_tl5000, kind: '', role: transmitted_illumination, manufacturer: Leica Microsystems, model: TL5000 transmitted light base, notes: Source type not stated., url: ''}
+  optical_path_elements:
+  - id: fluorescence_filters
+    name: Fluorescence filters
+    stage_role: cube
+    element_type: turret
+    selection_mode: exclusive
+    slots: 4
+    notes: Five filters are listed for four positions; which four are mounted varies. Dichroics not stated.
+    positions:
+      Pos_1:
+        name: DAPI
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 350, width_nm: 50}
+        emission_filter: {component_type: bandpass, center_nm: 460, width_nm: 50}
+      Pos_2:
+        name: GFP
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 470, width_nm: 40}
+        emission_filter: {component_type: bandpass, center_nm: 525, width_nm: 50}
+      Pos_3:
+        name: mCherry
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 560, width_nm: 40}
+        emission_filter: {component_type: bandpass, center_nm: 630, width_nm: 75}
+      Pos_4:
+        name: TXRed
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 560, width_nm: 40}
+        emission_filter: {component_type: longpass, cut_on_nm: 610}
+      Pos_5:
+        name: CY5
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 620, width_nm: 60}
+        emission_filter: {component_type: bandpass, center_nm: 700, width_nm: 75}
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes: [widefield_fluorescence]
+  illumination_sequence:
+  - source_id: leica_led3
+  - optical_path_element_id: fluorescence_filters
+  detection_sequence:
+  - optical_path_element_id: fluorescence_filters
+  - endpoint_id: leica_k5
+- id: transmitted_light
+  route_type: transmitted_light
+  contrast_methods: [transmitted_brightfield, darkfield]
+  illumination_sequence:
+  - source_id: leica_tl5000
+  detection_sequence:
+  - endpoint_id: leica_k5

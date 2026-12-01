@@ -1,0 +1,88 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Widefield%20microscopy/#HEvos
+#         (page last modified 2026/11/09)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/widefield-microscopes
+instrument:
+  display_name: EVOS
+  instrument_id: scope-evos
+  manufacturer: ''
+  model: EVOS
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room B504b
+  notes: >-
+    Inverted epifluorescence microscope with long working distance objectives for
+    bright-field, phase contrast and fluorescence; mainly for cells on plastic-bottom
+    dishes. Fluorescence filters are integrated with LED sources into "light cubes"; space
+    for 4 cubes, or 3 plus transmitted light. A spare RFP cube (531/44, 593/40) is not
+    mounted. Images are saved to a memory stick with the integrated camera and software;
+    use the USB port on the microscope, not the screen port. Holders for multi-well plates,
+    dishes, flasks and slides.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Widefield%20microscopy/#HEvos
+capabilities:
+  imaging_modes: [widefield_fluorescence]
+  contrast_methods: [transmitted_brightfield, phase_contrast]
+  readouts: []
+  workflows: []
+  assay_operations: []
+  non_optical: []
+modules: []
+software_status: unknown
+software: []
+hardware:
+  scanner: {type: none, notes: '', url: ''}
+  detectors:
+  - {id: integrated_ccd, kind: ccd, manufacturer: '', model: Integrated monochrome CCD camera, notes: '', url: ''}
+  objectives:
+  - {id: 4x_air_ph, manufacturer: '', model: LPlan Fluor 4x/0.13 Ph, magnification: 4.0, numerical_aperture: 0.13, working_distance: 16.9 mm, immersion: air, correction: plan_fluorite, is_installed: true, specialties: [phase], notes: '', url: ''}
+  - {id: 10x_air, manufacturer: '', model: Plan Fluor 10x/0.30, magnification: 10.0, numerical_aperture: 0.3, working_distance: 8.3 mm, immersion: air, correction: plan_fluorite, is_installed: true, specialties: [], notes: '', url: ''}
+  - {id: 20x_air, manufacturer: '', model: Plan Fluor 20x/0.45, magnification: 20.0, numerical_aperture: 0.45, working_distance: 7.1 mm, immersion: air, correction: plan_fluorite, is_installed: true, specialties: [], notes: '', url: ''}
+  - {id: 40x_air, manufacturer: '', model: Plan Fluor 40x/0.65, magnification: 40.0, numerical_aperture: 0.65, working_distance: 2.8 mm, immersion: air, correction: plan_fluorite, is_installed: true, specialties: [], notes: '', url: ''}
+  sources:
+  - {id: light_cube_leds, kind: led, role: excitation, manufacturer: '', model: LED light cubes, notes: One LED integrated in each light cube; wavelengths not stated., url: ''}
+  - {id: transmitted_light, kind: '', role: transmitted_illumination, manufacturer: '', model: Transmitted light, notes: Source type not stated., url: ''}
+  optical_path_elements:
+  - id: light_cubes
+    name: Light cubes
+    stage_role: cube
+    element_type: turret
+    selection_mode: exclusive
+    slots: 4
+    notes: Positions as listed on the wiki; position 1 holds transmitted light. Dichroics not stated.
+    positions:
+      Pos_1: {name: Transmitted light, component_type: passthrough}
+      Pos_2:
+        name: DAPI
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 357, width_nm: 44}
+        emission_filter: {component_type: bandpass, center_nm: 447, width_nm: 60}
+      Pos_3:
+        name: GFP
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 470, width_nm: 22}
+        emission_filter: {component_type: bandpass, center_nm: 510, width_nm: 42}
+      Pos_4:
+        name: TxRed
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 585, width_nm: 29}
+        emission_filter: {component_type: bandpass, center_nm: 624, width_nm: 40}
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes: [widefield_fluorescence]
+  illumination_sequence:
+  - source_id: light_cube_leds
+  - optical_path_element_id: light_cubes
+  detection_sequence:
+  - optical_path_element_id: light_cubes
+  - endpoint_id: integrated_ccd
+- id: transmitted_light
+  route_type: transmitted_light
+  contrast_methods: [transmitted_brightfield, phase_contrast]
+  illumination_sequence:
+  - source_id: transmitted_light
+  detection_sequence:
+  - endpoint_id: integrated_ccd

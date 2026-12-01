@@ -1,0 +1,103 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/High-content%20screening%20systems/#HImageXpressPICO
+#         (page last modified 2024/03/13)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/high-content-screening
+instrument:
+  display_name: Molecular Devices ImageXpress Pico
+  instrument_id: scope-molecular-devices-imagexpress-pico
+  manufacturer: Molecular Devices
+  model: ImageXpress Pico
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: ''
+  ocular_availability: unknown
+  location: Room A509a2
+  notes: >-
+    Simple high-content screening digital widefield microscope with brightfield and up to
+    4-channel fluorescence, LED excitation and fixed filters. Replaced the Thermo Fisher
+    CellInsight (disconnected spring 2020). Well plates (6-384 wells), 1-4 slides, live
+    imaging chamber for well plates. Z-stacks are exported as maximum intensity projection
+    or best-focus slice only. CellReporterXpress allows 5 concurrent logins (one controls
+    acquisition); TIFF export for MetaXpress. Filter bands below are converted from the
+    wiki's nm ranges (e.g. 350-390 nm = 370/40).
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/High-content%20screening%20systems/#HImageXpressPICO
+capabilities:
+  imaging_modes: [widefield_fluorescence]
+  contrast_methods: [transmitted_brightfield]
+  readouts: []
+  workflows: [high_content_screening, live_cell_imaging]
+  assay_operations: []
+  non_optical: []
+modules:
+- {type: hardware_autofocus, manufacturer: Molecular Devices, model: '', notes: Hardware autofocus; image-based autofocus also available., url: ''}
+- {type: incubation, manufacturer: Molecular Devices, model: Live imaging cassette, notes: 'Temperature up to 40 °C; humidity up to 85%; CO2 ambient to 15%.', url: ''}
+software_status: documented
+software:
+- {role: acquisition, name: CellReporterXpress, version: '', developer: Molecular Devices, notes: Over 20 simple analysis protocols., url: ''}
+- {role: analysis, name: MetaXpress, version: '', developer: Molecular Devices, notes: Offline analysis on the imaging workstation., url: ''}
+hardware:
+  scanner: {type: none, notes: '', url: ''}
+  hardware_autofocus: {is_installed: true, type: ''}
+  environment:
+    temperature_control: true
+    temperature_range: up to 40 °C
+    humidity_control: true
+    co2_control: true
+    co2_range: ambient to 15%
+    notes: Live imaging cassette for well plates.
+  detectors:
+  - {id: sony_5mp_colour_cmos, kind: cmos, manufacturer: Sony, model: 5 MPixel colour CMOS, notes: helsinki.fi says "Color camera"., url: ''}
+  objectives:
+  - {id: 4x_air, manufacturer: '', model: Fluotar 4x/0.13, magnification: 4.0, numerical_aperture: 0.13, immersion: air, correction: fluorite, is_installed: true, specialties: [long_working_distance], notes: Long working-distance dry objective (helsinki.fi)., url: ''}
+  - {id: 10x_air, manufacturer: '', model: Fluotar 10x/0.32, magnification: 10.0, numerical_aperture: 0.32, immersion: air, correction: fluorite, is_installed: true, specialties: [long_working_distance], notes: Long working-distance dry objective (helsinki.fi)., url: ''}
+  - {id: 20x_air, manufacturer: '', model: Fluotar 20x/0.40, magnification: 20.0, numerical_aperture: 0.4, immersion: air, correction: fluorite, is_installed: true, specialties: [long_working_distance], notes: Long working-distance dry objective (helsinki.fi)., url: ''}
+  - {id: 40x_air, manufacturer: '', model: Fluotar 40x/0.60, magnification: 40.0, numerical_aperture: 0.6, immersion: air, correction: fluorite, is_installed: true, specialties: [long_working_distance, correction_collar], notes: Long working-distance dry objective with correction collar., url: ''}
+  sources:
+  - {id: fluorescence_led, kind: led, role: excitation, manufacturer: '', model: LED excitation, notes: LED types and power not stated., url: ''}
+  - {id: transmitted_light, kind: '', role: transmitted_illumination, manufacturer: '', model: Transmitted light, notes: Source type not stated., url: ''}
+  optical_path_elements:
+  - id: filter_cubes
+    name: Filter cubes
+    stage_role: cube
+    element_type: turret
+    selection_mode: exclusive
+    notes: 'helsinki.fi lists DAPI, FITC, TRITC, Texas Red and Cy5 cubes; the wiki lists the four below. Dichroics not stated.'
+    positions:
+      Pos_1:
+        name: DAPI
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 370, width_nm: 40}
+        emission_filter: {component_type: bandpass, center_nm: 450.5, width_nm: 63}
+      Pos_2:
+        name: FITC
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 465, width_nm: 40}
+        emission_filter: {component_type: bandpass, center_nm: 524, width_nm: 30}
+      Pos_3:
+        name: TRITC
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 530.5, width_nm: 43}
+        emission_filter: {component_type: bandpass, center_nm: 593, width_nm: 40}
+      Pos_4:
+        name: Cy5
+        component_type: filter_cube
+        excitation_filter: {component_type: bandpass, center_nm: 630, width_nm: 40}
+        emission_filter: {component_type: bandpass, center_nm: 697.5, width_nm: 45}
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes: [widefield_fluorescence]
+  illumination_sequence:
+  - source_id: fluorescence_led
+  - optical_path_element_id: filter_cubes
+  detection_sequence:
+  - optical_path_element_id: filter_cubes
+  - endpoint_id: sony_5mp_colour_cmos
+- id: transmitted_light
+  route_type: transmitted_light
+  contrast_methods: [transmitted_brightfield]
+  illumination_sequence:
+  - source_id: transmitted_light
+  detection_sequence:
+  - endpoint_id: sony_5mp_colour_cmos

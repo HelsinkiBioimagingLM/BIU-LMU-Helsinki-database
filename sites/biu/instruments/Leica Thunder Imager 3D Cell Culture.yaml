@@ -1,0 +1,98 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Widefield%20microscopy/#HLeicaThunderImager3DCellCulture
+#         (page last modified 2026/11/09)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/widefield-microscopes
+instrument:
+  display_name: Leica Thunder Imager 3D Cell Culture
+  instrument_id: scope-leica-thunder-3d-cell-culture
+  manufacturer: Leica Microsystems
+  model: THUNDER Imager 3D Cell Culture
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room B115a2
+  notes: >-
+    Motorized Leica DMi8 inverted epifluorescence microscope with motorized stage, THUNDER
+    computational clearing, fast multichannel imaging and LAS X Navigator for multipoint
+    imaging and stitching. The quad cube is used with separate excitation (Spectra X) and
+    emission filter wheels. The 440 nm and 510 nm Spectra X lines are marked "NO CUBE" on
+    the wiki and are not placed on the cube path. Objectives with phase rings are listed,
+    but the transmitted-light source is not documented. Wiki maintenance log - 40x PL APO
+    CS2 oil removed (26.5.2023); LAS X 3.8.2 (11.8.2023); camera away for service with a
+    replacement in use (Aug - 3.11.2023); 63x PL Fluotar IMM installed and Okolab cage
+    incubator installed (10.11.2023); PH3 ring for the 63x installed (20.11.2023);
+    LAS X 3.9.0 (20.11.2023).
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Widefield%20microscopy/#HLeicaThunderImager3DCellCulture
+capabilities:
+  imaging_modes: [widefield_fluorescence]
+  contrast_methods: []
+  readouts: []
+  workflows: [live_cell_imaging]
+  assay_operations: []
+  non_optical: []
+modules:
+- {type: motorized_stage, manufacturer: '', model: '', notes: '', url: ''}
+- {type: incubation, manufacturer: Okolab, model: Cage incubator, notes: 'Temperature and CO2 control; installed 10.11.2023 (wiki maintenance log).', url: ''}
+software_status: documented
+software:
+- {role: acquisition, name: Leica LAS X, version: 3.11.2, developer: Leica Microsystems, notes: 'Wiki lists LAS X 3.11 (29.6.2026; bugfix 3.11.2 26.8.2026), 3.9.0, 3.8.2, 3.7.5.', url: ''}
+hardware:
+  scanner: {type: none, notes: '', url: ''}
+  environment:
+    temperature_control: true
+    co2_control: true
+    notes: Okolab cage incubator.
+  stages:
+  - {type: xy_motorized, manufacturer: '', model: ''}
+  detectors:
+  - {id: dfc9000gtc, kind: scmos, manufacturer: Leica Microsystems, model: DFC9000 GTC, notes: 4.2 MPx monochrome sCMOS., url: ''}
+  objectives:
+  - {id: 5x_air, manufacturer: Leica Microsystems, model: N Plan 5x/0.12 Ph0, magnification: 5.0, numerical_aperture: 0.12, working_distance: 14.0 mm, immersion: air, correction: plan_achromat, is_installed: true, afc_compatible: false, specialties: [phase], notes: '', url: ''}
+  - {id: 10x_air, manufacturer: Leica Microsystems, model: HC PL Fluotar 10x/0.32 Ph1, magnification: 10.0, numerical_aperture: 0.32, working_distance: 11.1 mm, immersion: air, correction: plan_fluorite, is_installed: true, afc_compatible: true, specialties: [phase], notes: '', url: ''}
+  - {id: 20x_air_corr, manufacturer: Leica Microsystems, model: HC PL Fluotar 20x/0.4 Corr Ph1, magnification: 20.0, numerical_aperture: 0.4, working_distance: 7.5 mm, immersion: air, correction: plan_fluorite, is_installed: true, afc_compatible: true, specialties: [phase, correction_collar], notes: '', url: ''}
+  - {id: 20x_air_apo, manufacturer: Leica Microsystems, model: HC PL APO 20x/0.8, magnification: 20.0, numerical_aperture: 0.8, working_distance: 0.4 mm, immersion: air, correction: plan_apochromat, is_installed: true, afc_compatible: true, specialties: [], notes: '', url: ''}
+  - {id: 40x_air, manufacturer: Leica Microsystems, model: HC PL Fluotar 40x/0.8 Ph2, magnification: 40.0, numerical_aperture: 0.8, working_distance: 0.4 mm, immersion: air, correction: plan_fluorite, is_installed: true, afc_compatible: true, specialties: [phase], notes: '', url: ''}
+  - {id: 63x_imm, manufacturer: Leica Microsystems, model: HC PL Fluotar 63x/1.1 IMM Ph3, magnification: 63.0, numerical_aperture: 1.1, working_distance: 0.35 mm, immersion: '', correction: plan_fluorite, is_installed: true, afc_compatible: true, specialties: [phase], notes: 'Immersion listed as "IMM" (medium not stated). Installed 10.11.2023; PH3 ring 20.11.2023.', url: ''}
+  sources:
+  - {id: spectra_x_395, name: Spectra X 395, kind: led, role: excitation, manufacturer: Lumencor, model: Spectra X, wavelength_nm: 395, width_nm: 25, notes: Excitation filter 395/25., url: ''}
+  - {id: spectra_x_440, name: Spectra X 440, kind: led, role: excitation, manufacturer: Lumencor, model: Spectra X, wavelength_nm: 438, width_nm: 29, notes: 440 nm line with excitation filter 438/29; marked "NO CUBE" on the wiki., url: ''}
+  - {id: spectra_x_470, name: Spectra X 470, kind: led, role: excitation, manufacturer: Lumencor, model: Spectra X, wavelength_nm: 475, width_nm: 28, notes: 470 nm line with excitation filter 475/28., url: ''}
+  - {id: spectra_x_510, name: Spectra X 510, kind: led, role: excitation, manufacturer: Lumencor, model: Spectra X, wavelength_nm: 511, width_nm: 16, notes: 510 nm line with excitation filter 511/16; marked "NO CUBE" on the wiki., url: ''}
+  - {id: spectra_x_550, name: Spectra X 550, kind: led, role: excitation, manufacturer: Lumencor, model: Spectra X, wavelength_nm: 555, width_nm: 28, notes: 550 nm line with excitation filter 555/28., url: ''}
+  - {id: spectra_x_640, name: Spectra X 640, kind: led, role: excitation, manufacturer: Lumencor, model: Spectra X, wavelength_nm: 640, width_nm: 30, notes: Excitation filter 640/30., url: ''}
+  optical_path_elements:
+  - id: main_filter_wheel
+    name: Main filter wheel
+    stage_role: cube
+    element_type: filter_wheel
+    selection_mode: exclusive
+    notes: Only the quad cube is listed; its bands are not stated.
+    positions:
+      Pos_1: {name: Quad DFT51011 (DAPI, FITC, TRITC, Cy5), component_type: filter_cube, product_code: DFT51011}
+  - id: emission_filter_wheel
+    name: Fast camera emission filter wheel
+    stage_role: emission
+    element_type: filter_wheel
+    selection_mode: exclusive
+    positions:
+      Pos_1: {name: 440/40, component_type: bandpass, bands: [{center_nm: 440, width_nm: 40}]}
+      Pos_2: {name: 510/40, component_type: bandpass, bands: [{center_nm: 510, width_nm: 40}]}
+      Pos_3: {name: 590/50, component_type: bandpass, bands: [{center_nm: 590, width_nm: 50}]}
+      Pos_4: {name: 700/75, component_type: bandpass, bands: [{center_nm: 700, width_nm: 75}]}
+      Pos_5: {name: 100% transmission, component_type: passthrough}
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes: [widefield_fluorescence]
+  illumination_sequence:
+  - source_id: spectra_x_395
+  - source_id: spectra_x_470
+  - source_id: spectra_x_550
+  - source_id: spectra_x_640
+  - optical_path_element_id: main_filter_wheel
+  detection_sequence:
+  - optical_path_element_id: main_filter_wheel
+  - optical_path_element_id: emission_filter_wheel
+  - endpoint_id: dfc9000gtc

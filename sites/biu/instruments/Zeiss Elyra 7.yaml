@@ -1,0 +1,83 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Super-resolution/#HZeissElyra7
+#         (page last modified 2025/08/20)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/super-resolution
+#   No photo: the helsinki.fi image for this entry shows generic binocular oculars.
+instrument:
+  display_name: Zeiss Elyra 7
+  instrument_id: scope-zeiss-elyra-7
+  manufacturer: Zeiss
+  model: Elyra 7
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: ''
+  ocular_availability: unknown
+  location: Room B501b
+  notes: >-
+    Structured illumination super-resolution microscope for SIM and SIM² (sub-100 nm
+    resolution with standard fluorophores), also capable of TIRF and localization
+    microscopy (dSTORM, PALM). Four diode laser modules for SIM, SMLM, TIRF and widefield.
+    Two Hamamatsu ORCA-Fusion BT cameras with DuoLink. Separate image acquisition and image
+    processing workstations. Suggested objective use: 10x and 20x widefield/Apotome,
+    63x/1.4 Plan-Apo for SIM, 63x/1.4 alpha Plan-Apo for TIRF and SMLM.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Super-resolution/#HZeissElyra7
+capabilities:
+  imaging_modes: [widefield_fluorescence, sim, tirf, smlm]
+  contrast_methods: [optical_sectioning]
+  readouts: []
+  workflows: [super_resolution]
+  assay_operations: []
+  non_optical: []
+modules:
+- {type: incubation, manufacturer: ibidi, model: Stage-top incubator, notes: 'Temperature, humidity, CO2 and O2 control.', url: ''}
+- {type: workstation, manufacturer: '', model: Image processing workstation, notes: Runs heavier reconstruction alongside acquisition., url: ''}
+software_status: documented
+software:
+- {role: acquisition, name: Zeiss ZEN Blue, version: '3.12', developer: Zeiss, notes: Wiki lists versions 3.10 and 3.12., url: ''}
+hardware:
+  scanner: {type: none, notes: '', url: ''}
+  environment:
+    temperature_control: true
+    humidity_control: true
+    co2_control: true
+    o2_control: true
+    notes: ibidi stage-top incubator.
+  detectors:
+  - {id: orca_fusion_bt_1, kind: scmos, manufacturer: Hamamatsu, model: ORCA-Fusion BT, notes: One of two cameras on the DuoLink., url: ''}
+  - {id: orca_fusion_bt_2, kind: scmos, manufacturer: Hamamatsu, model: ORCA-Fusion BT, notes: One of two cameras on the DuoLink., url: ''}
+  objectives:
+  - {id: 10x_air, manufacturer: Zeiss, model: EC Plan-Neofluar 10x/0.3, magnification: 10.0, numerical_aperture: 0.3, working_distance: 5.2 mm, immersion: air, correction: plan_fluorite, is_installed: true, specialties: [], notes: 'Cover glass 0.17 mm; widefield, Apotome.', url: ''}
+  - {id: 20x_air, manufacturer: Zeiss, model: Plan-Apochromat 20x/0.8, magnification: 20.0, numerical_aperture: 0.8, working_distance: 0.55 mm, immersion: air, correction: plan_apochromat, is_installed: true, specialties: [], notes: 'Cover glass 0.17 mm; widefield, Apotome.', url: ''}
+  - {id: 63x_oil_sim, manufacturer: Zeiss, model: Plan-Apochromat 63x/1.4 Oil, magnification: 63.0, numerical_aperture: 1.4, working_distance: 0.19 mm, immersion: oil, correction: plan_apochromat, is_installed: true, specialties: [sim], notes: Cover glass 0.17 mm; SIM., url: ''}
+  - {id: 63x_oil_tirf, manufacturer: Zeiss, model: alpha Plan-Apochromat 63x/1.4 Oil, magnification: 63.0, numerical_aperture: 1.4, working_distance: 0.10 mm, immersion: oil, correction: plan_apochromat, is_installed: true, specialties: [tirf], notes: 'Cover glass 0.17 mm; TIRF, SMLM.', url: ''}
+  sources:
+  - {id: laser_405, kind: laser, technology: diode, role: excitation, manufacturer: '', model: 405 nm diode, wavelength_nm: 405, power: 50 mW, notes: '', url: ''}
+  - {id: laser_488, kind: laser, technology: diode, role: excitation, manufacturer: '', model: 488 nm diode, wavelength_nm: 488, power: 100 mW, notes: '', url: ''}
+  - {id: laser_561, kind: laser, technology: diode, role: excitation, manufacturer: '', model: 561 nm diode, wavelength_nm: 561, power: 500 mW, notes: '', url: ''}
+  - {id: laser_640, kind: laser, technology: diode, role: excitation, manufacturer: '', model: 640 nm diode, wavelength_nm: 640, power: 500 mW, notes: '', url: ''}
+  optical_path_elements:
+  - id: duolink
+    name: DuoLink
+    stage_role: splitter
+    element_type: splitter
+    selection_mode: multiple
+    supported_branch_modes: [selected]
+    notes: Dual-camera adapter named on the wiki; its splitting dichroics and emission filters are not stated.
+  endpoints: []
+light_paths:
+- id: widefield_fluorescence
+  route_type: widefield_fluorescence
+  imaging_modes: [widefield_fluorescence, sim, tirf, smlm]
+  contrast_methods: [optical_sectioning]
+  illumination_sequence:
+  - source_id: laser_405
+  - source_id: laser_488
+  - source_id: laser_561
+  - source_id: laser_640
+  detection_sequence:
+  - optical_path_element_id: duolink
+  - branches:
+      selection_mode: multiple
+      items:
+      - {branch_id: to_camera_1, label: To ORCA-Fusion BT 1, mode: selected, sequence: [{endpoint_id: orca_fusion_bt_1}]}
+      - {branch_id: to_camera_2, label: To ORCA-Fusion BT 2, mode: selected, sequence: [{endpoint_id: orca_fusion_bt_2}]}

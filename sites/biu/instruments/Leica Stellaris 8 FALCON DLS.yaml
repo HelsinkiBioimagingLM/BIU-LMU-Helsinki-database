@@ -1,0 +1,91 @@
+# Sources (read 2026-12-01):
+#   wiki: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Confocal%20microscopy/#HLeicaStellaris8FALCON2FDLS
+#         (page last modified 2026/11/25)
+#   helsinki.fi: https://www.helsinki.fi/en/infrastructures/bioimaging/biu/instruments/confocal-and-multiphoton-microscopes
+#                and .../light-sheet-microscopes
+instrument:
+  display_name: Leica Stellaris 8 FALCON / DLS
+  instrument_id: scope-leica-stellaris-8-falcon-dls
+  manufacturer: Leica Microsystems
+  model: STELLARIS 8 FALCON
+  year_of_purchase: ''
+  funding: ''
+  stand_orientation: inverted
+  ocular_availability: unknown
+  location: Room B501b
+  notes: >-
+    Leica DMi8 inverted stand. FALCON fast lifetime imaging, Digital Light-Sheet (DLS)
+    module, TauSense, Leica Lightning and LAS X Navigator. NIR excitation up to 790 nm and
+    detection up to 850 nm. HyD X and HyD R are not tolerant of over-exposure; they shut
+    down and may be permanently damaged. The DLS light-sheet path is not documented, so it
+    is not modelled yet.
+  url: https://wiki.helsinki.fi/xwiki/bin/view/biu/Biomedicum%20Imaging%20Unit/Instruments/Confocal%20microscopy/#HLeicaStellaris8FALCON2FDLS
+capabilities:
+  imaging_modes: [confocal_point]
+  contrast_methods: []
+  readouts: [flim]
+  workflows: [live_cell_imaging]
+  assay_operations: [frap]
+  non_optical: []
+modules:
+- {type: flim, manufacturer: Leica Microsystems, model: FALCON, notes: Fast fluorescence lifetime measurement., url: ''}
+- {type: hardware_autofocus, manufacturer: Leica Microsystems, model: AFC, notes: '', url: ''}
+- {type: incubation, manufacturer: Okolab, model: Full-enclosure incubator, notes: 'Temperature, CO2 and humidity control.', url: ''}
+- {type: motorized_stage, manufacturer: '', model: '', notes: Motorized scanning stage., url: ''}
+software_status: documented
+software:
+- {role: acquisition, name: Leica LAS X, version: 4.9.2, developer: Leica Microsystems, notes: 'Wiki version history: 4.5.0; 4.6.0 (5.10.2023); 4.7; 4.8 (31.12.2024); 4.9.2 (25.5.2026).', url: ''}
+hardware:
+  scanner: {type: tandem, line_rate_hz: 8000, notes: Tandem scanner with a point scanner and a fast 8 kHz resonant scanner (wiki)., url: ''}
+  hardware_autofocus: {is_installed: true, type: ''}
+  environment:
+    temperature_control: true
+    co2_control: true
+    humidity_control: true
+    notes: Okolab full-enclosure incubator.
+  stages:
+  - {type: xy_motorized, manufacturer: '', model: ''}
+  detectors:
+  - {id: hyd_s_1, kind: hyd, manufacturer: Leica Microsystems, model: HyD S, notes: All-round detector., url: ''}
+  - {id: hyd_s_2, kind: hyd, manufacturer: Leica Microsystems, model: HyD S, notes: All-round detector., url: ''}
+  - {id: hyd_x_1, kind: hyd, manufacturer: Leica Microsystems, model: HyD X, notes: Fast lifetime imaging, visible to far red. NOT tolerant of over-exposure., url: ''}
+  - {id: hyd_x_2, kind: hyd, manufacturer: Leica Microsystems, model: HyD X, notes: Fast lifetime imaging, visible to far red. NOT tolerant of over-exposure., url: ''}
+  - {id: hyd_r, kind: hyd, manufacturer: Leica Microsystems, model: HyD R, notes: Detection above 740 nm, including fast lifetime. NOT tolerant of over-exposure., url: ''}
+  objectives:
+  - {id: 10x_air, manufacturer: Leica Microsystems, model: HC PL APO 10x/0.40 CS2, magnification: 10.0, numerical_aperture: 0.4, working_distance: 2.74 mm, immersion: air, correction: plan_apochromat, is_installed: true, specialties: [], notes: Cover glass 0.17 mm., url: ''}
+  - {id: 20x_air, manufacturer: Leica Microsystems, model: HC PL APO 20x/0.75 CS2, magnification: 20.0, numerical_aperture: 0.75, working_distance: 0.62 mm, immersion: air, correction: plan_apochromat, is_installed: true, specialties: [], notes: Cover glass 0.17 mm., url: ''}
+  - {id: 40x_glycerol, manufacturer: Leica Microsystems, model: HC PL APO 40x/1.25 CS2 CORR, magnification: 40.0, numerical_aperture: 1.25, working_distance: 0.35 mm, immersion: glycerol, correction: plan_apochromat, is_installed: true, specialties: [correction_collar], notes: Cover glass 0.14-0.18 mm., url: ''}
+  - {id: 63x_oil, manufacturer: Leica Microsystems, model: HC PL APO 63x/1.40 CS2 Oil, magnification: 63.0, numerical_aperture: 1.4, working_distance: 0.14 mm, immersion: oil, correction: plan_apochromat, is_installed: true, specialties: [], notes: Cover glass 0.17 mm., url: ''}
+  - {id: 63x_water, manufacturer: Leica Microsystems, model: HC PL APO 63x/1.20 CS2 motCORR W, magnification: 63.0, numerical_aperture: 1.2, working_distance: 0.30 mm, immersion: water, correction: plan_apochromat, is_installed: true, specialties: [correction_collar], notes: Cover glass 0.14-0.18 mm., url: ''}
+  sources:
+  - {id: laser_405, kind: laser, technology: diode, role: excitation, manufacturer: '', model: 405 nm diode, wavelength_nm: 405, power: '', notes: '', url: ''}
+  - {id: laser_488_frap, kind: laser, role: excitation, manufacturer: '', model: 488 nm laser for FRAP, wavelength_nm: 488, power: '', notes: Listed as the FRAP laser., url: ''}
+  - {id: white_light_laser, kind: white_light_laser, technology: supercontinuum, role: excitation, manufacturer: Leica Microsystems, model: Supercontinuum white light laser, tunable_min_nm: 440, tunable_max_nm: 790, simultaneous_lines_max: 8, power: '', notes: Freely tunable 440-790 nm, up to 8 simultaneous lines (wiki)., url: ''}
+  optical_path_elements:
+  - id: detection_splitting
+    name: Emission routing to detectors (not documented)
+    stage_role: splitter
+    element_type: splitter
+    selection_mode: multiple
+    supported_branch_modes: [selected]
+    notes: The wiki lists no beam splitter or emission optics; this element records the fork, not a known component.
+  endpoints: []
+light_paths:
+- id: confocal_point
+  route_type: confocal_point
+  imaging_modes: [confocal_point]
+  readouts: [flim]
+  illumination_sequence:
+  - source_id: laser_405
+  - source_id: laser_488_frap
+  - source_id: white_light_laser
+  detection_sequence:
+  - optical_path_element_id: detection_splitting
+  - branches:
+      selection_mode: multiple
+      items:
+      - {branch_id: to_hyd_s_1, label: To HyD S 1, mode: selected, sequence: [{endpoint_id: hyd_s_1}]}
+      - {branch_id: to_hyd_s_2, label: To HyD S 2, mode: selected, sequence: [{endpoint_id: hyd_s_2}]}
+      - {branch_id: to_hyd_x_1, label: To HyD X 1, mode: selected, sequence: [{endpoint_id: hyd_x_1}]}
+      - {branch_id: to_hyd_x_2, label: To HyD X 2, mode: selected, sequence: [{endpoint_id: hyd_x_2}]}
+      - {branch_id: to_hyd_r, label: To HyD R, mode: selected, sequence: [{endpoint_id: hyd_r}]}
