@@ -11,9 +11,10 @@ facility:
   full_name: "Biomedicum Imaging Unit, University of Helsinki"
   site_name: "BIU Microscopy Dashboard"
   site_description: "Microscope inventory and optical-path documentation for the Biomedicum Imaging Unit (BIU), University of Helsinki, Meilahti campus."
-  # Not decided yet: where the BIU dashboard will be published.
-  public_site_url: ""
-  source_repository_url: ""
+  # GitHub Pages of the Helsinki fork; each unit is a subfolder of the one Pages site
+  # (built by .github/workflows/deploy-dashboard.yml).
+  public_site_url: "https://helsinkibioimaginglm.github.io/BIU-LMU-Helsinki-database/biu/"
+  source_repository_url: "https://github.com/HelsinkiBioimagingLM/BIU-LMU-Helsinki-database"
   # Not stated on the unit's pages; question for staff.
   contact_url: ""
   organization_url: "https://www.helsinki.fi/en/infrastructures/bioimaging/biomedicum-imaging-unit"

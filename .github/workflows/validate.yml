@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "tests/**"
+      - "sites/**"
       - "vocab/**"
       - "facility.yaml"
       - "acknowledgements.yaml"
@@ -71,24 +72,27 @@ jobs:
       - name: Run complete test suite (including browser regressions)
         run: PYTHONPATH=. python -m pytest -q
 
-      - name: Run dashboard builder (strict)
-        run: python -m scripts.dashboard_builder --strict
+      - name: Validate, check ledgers and build each unit site (strict)
+        # The AIC-Turku records at the repository root are not published by this
+        # fork; the test suite above still exercises them as fixtures.
+        run: |
+          for unit in lmu biu; do
+            python -m scripts.validate --root "sites/$unit"
+            python -m scripts.ledger_gaps --check --root "sites/$unit"
+            python -m scripts.dashboard_builder --strict --root "sites/$unit"
+            mkdocs build --strict -f "sites/$unit/mkdocs.yml" -d "$PWD/site/$unit"
+            python scripts/enrich_sitemap_images.py --mkdocs "sites/$unit/mkdocs.yml" --site "site/$unit"
+          done
 
-      - name: Generate Audit PDFs
-        run: python -m scripts.generate_audit_pdfs
+      - name: Generate audit PDFs
+        run: |
+          for unit in lmu biu; do
+            python -m scripts.generate_audit_pdfs --root "sites/$unit"
+          done
 
       - name: Upload audit report artifacts
         uses: actions/upload-artifact@v4
         with:
           name: microscope-audit-reports
-          path: audit_reports/
+          path: sites/*/audit_reports/
           retention-days: 30
-
-      - name: Build MkDocs (strict)
-        run: mkdocs build --strict
-
-      - name: Enrich sitemap with primary images
-        run: python scripts/enrich_sitemap_images.py
-
-      - name: Validate IndexNow payload
-        run: python scripts/submit_indexnow.py --sitemap site/sitemap.xml --key-file site_static/9f4a2c7e16b8d0e3c5a7f9b1d2e4c6a8.txt --dry-run
