@@ -301,7 +301,7 @@ SECTIONS: list[tuple[str, str, str]] = [
 ]
 
 
-def render(gaps: dict[str, dict[str, list[str]]]) -> str:
+def render(gaps: dict[str, dict[str, list[str]]], root: Path = REPO_ROOT) -> str:
     total = sum(len(items) for section in gaps.values() for items in section.values())
     lines = [
         "# Open ledger questions",
@@ -317,7 +317,7 @@ def render(gaps: dict[str, dict[str, list[str]]]) -> str:
         "applicable, recording that explicitly is better than leaving it blank, because",
         "the tools can then stop asking.",
         "",
-        f"**{total} open questions across {len(instrument_files())} records.**",
+        f"**{total} open questions across {len(instrument_files(root))} records.**",
         "",
         "Regenerate with `python -m scripts.ledger_gaps` after changing any instrument",
         "ledger; `python -m scripts.ledger_gaps --check` fails when this file is stale.",
@@ -357,7 +357,7 @@ def main() -> int:
     root = enter_site_root(args.root) if args.root is not None else REPO_ROOT
     output_path = root / "docs" / "ledger_gaps.md"
 
-    output = render(collect_gaps(root))
+    output = render(collect_gaps(root), root)
     if args.check:
         existing = output_path.read_text(encoding="utf-8") if output_path.exists() else ""
         if existing != output:
