@@ -8,6 +8,7 @@ from scripts.validation.io import _iter_yaml_files, _is_non_empty_string, _is_nu
 from scripts.validation.model import EventValidationReport, ValidationIssue
 from scripts.validation.policy import _evaluate_event_required_if, _load_event_policy, _resolve_path_nodes
 from scripts.validation.vocabulary import Vocabulary, VocabularyDefinitionError, merge_vocab_registries
+from scripts.site_root import shared_path
 
 DEFAULT_ALLOWED_RECORD_TYPES: tuple[str, ...] = ("qc_session", "maintenance_event")
 YEAR_PATTERN = re.compile(r"^\d{4}$")
@@ -72,7 +73,7 @@ def validate_event_ledgers(
     allowed_types = {value.strip() for value in allowed_record_types if isinstance(value, str) and value.strip()}
     event_policies: dict[str, EventPolicy] = {}
     combined_registry: dict[str, dict[str, Any]] = {}
-    for policy_path in (Path("schema/QC_policy.yaml"), Path("schema/maintenance_policy.yaml")):
+    for policy_path in (shared_path("schema/QC_policy.yaml"), shared_path("schema/maintenance_policy.yaml")):
         policy, policy_error = _load_event_policy(policy_path)
         if policy_error is not None or policy is None:
             errors.append(ValidationIssue(code='event_policy_load_error', path=policy_path.as_posix(), message=policy_error or 'Unknown event policy load error.'))

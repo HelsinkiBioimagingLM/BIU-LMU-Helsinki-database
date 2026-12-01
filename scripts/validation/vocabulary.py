@@ -5,6 +5,7 @@ from typing import Any
 
 from scripts.validation.io import _load_yaml
 from scripts.validation.model import VocabularyTerm
+from scripts.site_root import CODE_ROOT, shared_path
 
 
 class VocabularyDefinitionError(ValueError):
@@ -51,10 +52,10 @@ class Vocabulary:
 
     def __init__(
         self,
-        vocab_dir: Path = Path("vocab"),
+        vocab_dir: Path | None = None,
         vocab_registry: dict[str, dict[str, Any]] | None = None,
     ) -> None:
-        self.vocab_dir = Path(vocab_dir)
+        self.vocab_dir = Path(vocab_dir) if vocab_dir is not None else shared_path("vocab")
         self.repo_root = self.vocab_dir.parent if self.vocab_dir.name == "vocab" else Path.cwd()
         self.vocab_registry = vocab_registry
         self.terms_by_vocab: dict[str, dict[str, VocabularyTerm]] = {}
@@ -356,13 +357,19 @@ REPOSITORY_POLICY_PATHS: tuple[str, ...] = (
 def build_repository_vocabulary(repo_root: Path) -> Vocabulary:
     """Build the authoritative repository vocabulary from all sources and policies."""
     repo_root = Path(repo_root).resolve()
-    vocab_dir = repo_root / "vocab"
+
+    def _resolve(relative: str) -> Path:
+        # A site root without its own copy uses the repository's shared one.
+        local = repo_root / relative
+        return local if local.exists() else CODE_ROOT / relative
+
+    vocab_dir = _resolve("vocab")
     combined_registry: dict[str, dict[str, Any]] = {
         path.stem: {"source": "file", "path": f"vocab/{path.name}"}
         for path in sorted(vocab_dir.glob("*.yaml"))
     }
     for relative_path in REPOSITORY_POLICY_PATHS:
-        policy_path = repo_root / relative_path
+        policy_path = _resolve(relative_path)
         if not policy_path.exists():
             continue
         payload, error = _load_yaml(policy_path, reject_duplicate_keys=True)

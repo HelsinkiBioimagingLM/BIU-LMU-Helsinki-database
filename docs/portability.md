@@ -101,6 +101,70 @@ The strict build reports missing or inconsistent metadata as diagnostics. It
 does not invent values, so a new facility's first build is expected to list gaps
 in its own records.
 
+## Several sites in one repository
+
+One repository can publish separate dashboards for several units that share
+the code, schema and vocabularies but not their identity or records. Each unit
+gets a *site directory* laid out like a single-facility repository, holding only
+its own records:
+
+```
+sites/<unit>/facility.yaml
+sites/<unit>/instruments/            (and instruments/retired/)
+sites/<unit>/inventory/objective_pool.yaml
+sites/<unit>/qc/sessions/            (optional)
+sites/<unit>/maintenance/events/     (optional)
+sites/<unit>/assets/images/          (optional: instrument photos, logo, image_rights.json)
+sites/<unit>/site_static/            (optional)
+```
+
+Every build tool takes `--root <site directory>`:
+
+```bash
+python -m scripts.validate --root sites/<unit>
+python -m scripts.ledger_gaps --root sites/<unit>          # writes sites/<unit>/docs/ledger_gaps.md
+python -m scripts.dashboard_builder --strict --root sites/<unit>
+mkdocs build --strict -f sites/<unit>/mkdocs.yml           # writes sites/<unit>/site/
+python scripts/generate_audit_pdfs.py --root sites/<unit>
+python -m scripts.autofix_yaml --root sites/<unit>
+```
+
+What is shared and what is not:
+
+- **Per site:** facility identity, acknowledgements and contact link, the
+  instrument ledger and its instrument IDs, the spare objective pool, QC and
+  maintenance history, instrument photos, the list of open ledger gaps, and all
+  generated output (`dashboard_docs/`, `mkdocs.yml`, `site/`, `audit_reports/`).
+- **Shared from the repository:** `schema/`, `vocab/`, `overrides/`, and the
+  generic runtime assets (`assets/javascripts/`, `assets/stylesheets/`,
+  `assets/data/`, and the generic `logo.svg`, `favicon.svg` and
+  `placeholder.svg`). A site directory that carries its own copy of one of these
+  uses that copy instead.
+- **Never shared:** production instrument photos. A photo is resolved by
+  instrument ID, so a photo in one site must never appear on another site's page
+  for the same ID; `tests/test_facility_portability.py` checks this.
+
+Without `--root`, the site directory is the repository itself and the build is
+unchanged.
+
+`scripts/light_path_model.py` still documents the repository-level contract and
+reads the ledger at the repository root only, so its drift report does not yet
+include site directories.
+
+## Previewing locally
+
+No GitHub push is needed to see the site:
+
+```bash
+pip install -r requirements-docs.txt
+python -m scripts.dashboard_builder --strict      # add --root sites/<unit> for a site directory
+mkdocs serve                                      # or: mkdocs serve -f sites/<unit>/mkdocs.yml
+```
+
+`mkdocs serve` prints the local address (by default http://127.0.0.1:8000/) and
+reloads the browser when generated pages change. Re-run the dashboard builder
+after editing YAML records; MkDocs only watches the generated pages.
+
 ## Remaining AIC-specific assumptions (intentional)
 
 These are deliberate and do not block reuse:

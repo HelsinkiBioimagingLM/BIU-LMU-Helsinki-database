@@ -6,6 +6,7 @@ but it now consumes the same validator-selected authoritative instrument set as 
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import os
@@ -32,6 +33,7 @@ from scripts.dashboard.site_render import (
     _build_llm_inventory_record_from_build_input,
     _build_vocabulary,
 )
+from scripts.site_root import add_root_argument, enter_site_root, shared_path
 
 
 SECTION_DEFINITIONS = {
@@ -240,10 +242,14 @@ def _write_instrument_artifacts(
     }
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     """Render audit reports and export them as PDF files."""
+    parser = argparse.ArgumentParser(description="Render per-instrument audit reports as PDF/CSV/JSON.")
+    add_root_argument(parser)
+    args = parser.parse_args(argv if argv is not None else [])
     template_dir = Path(__file__).parent / "templates"
-    repo_root = Path(__file__).resolve().parent.parent
+    # Reports describe one site's records and are written beside them.
+    repo_root = enter_site_root(args.root) if args.root is not None else Path(__file__).resolve().parent.parent
     output_dir = repo_root / "audit_reports"
     pdf_dir, csv_dir, json_dir = _prepare_output_dirs(output_dir)
 
@@ -261,7 +267,7 @@ def main() -> None:
     validated_instrument_ids, _, _ = validated_instrument_selection("instruments")
     instruments = load_instruments(include_retired=False, allowed_instrument_ids=validated_instrument_ids)
     vocabulary = _build_vocabulary(repo_root)
-    css_path = repo_root / "assets" / "stylesheets" / "dashboard.css"
+    css_path = shared_path("assets/stylesheets/dashboard.css").resolve()
     stylesheets = [CSS(filename=css_path)] if css_path.exists() else []
     sections = _selected_sections()
 
@@ -310,4 +316,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

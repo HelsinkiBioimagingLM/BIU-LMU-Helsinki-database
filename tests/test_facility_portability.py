@@ -327,18 +327,51 @@ def _assemble_example_facility(root: Path) -> None:
     (root / "maintenance" / "events").mkdir(parents=True)
 
 
-@pytest.fixture(scope="module")
-def example_facility_site(tmp_path_factory) -> Path:
-    """Build the synthetic facility's complete site with documented commands only."""
-    root = tmp_path_factory.mktemp("example_facility")
-    _assemble_example_facility(root)
-    subprocess.run(
-        [sys.executable, "-m", "scripts.dashboard_builder", "--strict"],
-        cwd=root,
+def _copy_site_records(root: Path) -> None:
+    """Lay out a site directory holding only the facility's own records.
+
+    This is the multi-site layout: shared schema, vocabularies, theme and
+    runtime assets stay in the repository and are found from there.
+    """
+    for name in ("facility.yaml", "instruments", "inventory"):
+        source = FIXTURE_ROOT / name
+        if source.is_dir():
+            shutil.copytree(source, root / name)
+        else:
+            shutil.copy2(source, root / name)
+
+
+def _build_site_root(root: Path) -> subprocess.CompletedProcess:
+    """Build a site with --root, run from the repository like CI would."""
+    return subprocess.run(
+        [sys.executable, "-m", "scripts.dashboard_builder", "--strict", "--root", str(root)],
+        cwd=REPO_ROOT,
         env={**os.environ, "PYTHONPATH": str(REPO_ROOT)},
         check=True,
         capture_output=True,
     )
+
+
+@pytest.fixture(scope="module", params=["standalone_repository", "site_root"])
+def example_facility_site(request, tmp_path_factory) -> Path:
+    """Build the synthetic facility's complete site with documented commands only.
+
+    Every test using this fixture runs against both supported layouts: a
+    repository of its own, and a site directory built with `--root`.
+    """
+    root = tmp_path_factory.mktemp(f"example_facility_{request.param}")
+    if request.param == "standalone_repository":
+        _assemble_example_facility(root)
+        subprocess.run(
+            [sys.executable, "-m", "scripts.dashboard_builder", "--strict"],
+            cwd=root,
+            env={**os.environ, "PYTHONPATH": str(REPO_ROOT)},
+            check=True,
+            capture_output=True,
+        )
+    else:
+        _copy_site_records(root)
+        _build_site_root(root)
     return root
 
 
@@ -368,8 +401,8 @@ def test_second_facility_builds_every_public_tool(example_facility_site: Path) -
 def test_second_facility_does_not_inherit_production_instrument_photos(
     example_facility_site: Path,
 ) -> None:
-    source_images = example_facility_site / "assets" / "images"
-    assert not any(path.name.startswith("scope-") for path in source_images.iterdir())
+    published_images = example_facility_site / "dashboard_docs" / "assets" / "images"
+    assert not any(path.name.startswith("scope-") for path in published_images.iterdir())
     for instrument_id in ("scope-example-confocal", "scope-example-widefield-one"):
         page = (
             example_facility_site
@@ -456,3 +489,46 @@ def test_synthetic_facility_stays_out_of_the_production_ledger() -> None:
     }
     assert not any(identifier.startswith("scope-example") for identifier in production_ids)
     assert not (REPO_ROOT / "instruments" / "Example Widefield One.yaml").exists()
+
+
+def test_site_root_uses_the_shared_theme_overrides(tmp_path: Path) -> None:
+    """mkdocs.yml in a site directory points back at the repository's theme."""
+    site = tmp_path / "sites" / "example"
+    site.mkdir(parents=True)
+    _copy_site_records(site)
+    _build_site_root(site)
+    config = yaml.safe_load((site / "mkdocs.yml").read_text(encoding="utf-8"))
+    assert (site / config["theme"]["custom_dir"]).resolve() == (REPO_ROOT / "overrides").resolve()
+    assert (site / "dashboard_docs" / "assets" / "javascripts").is_dir()
+    assert (site / "dashboard_docs" / "assets" / "stylesheets" / "dashboard.css").is_file()
+
+
+def test_sites_in_one_repository_do_not_share_instrument_photos(tmp_path: Path) -> None:
+    """A photo in one site never appears on another site's page for the same ID."""
+    site_a, site_b = tmp_path / "sites" / "a", tmp_path / "sites" / "b"
+    for site in (site_a, site_b):
+        site.mkdir(parents=True)
+        _copy_site_records(site)
+    photo_dir = site_a / "assets" / "images"
+    photo_dir.mkdir(parents=True)
+    shutil.copy2(REPO_ROOT / "assets" / "images" / "placeholder.svg", photo_dir / "scope-example-confocal.png")
+
+    for site in (site_a, site_b):
+        _build_site_root(site)
+
+    page = "dashboard_docs/instruments/scope-example-confocal/index.md"
+    assert "scope-example-confocal.png" in (site_a / page).read_text(encoding="utf-8")
+    assert "scope-example-confocal.png" not in (site_b / page).read_text(encoding="utf-8")
+    assert not (site_b / "dashboard_docs" / "assets" / "images" / "scope-example-confocal.png").exists()
+
+
+def test_site_root_must_be_a_site(tmp_path: Path) -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "scripts.dashboard_builder", "--strict", "--root", str(tmp_path)],
+        cwd=REPO_ROOT,
+        env={**os.environ, "PYTHONPATH": str(REPO_ROOT)},
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode != 0
+    assert "not a site root" in result.stderr

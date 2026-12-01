@@ -45,6 +45,9 @@ It is generated from the records, not maintained by hand:
 - after changing any file under `instruments/` (including `instruments/retired/`),
   run `python -m scripts.ledger_gaps` and commit the regenerated
   `docs/ledger_gaps.md` in the same change;
+- records kept in a site directory (`--root sites/<unit>`, see
+  `docs/portability.md`) have their own `sites/<unit>/docs/ledger_gaps.md`;
+  regenerate and check it with the same `--root`;
 - `python -m scripts.ledger_gaps --check` exits non-zero when the committed file no
   longer matches the records. Run it before proposing a ledger change, and treat a
   failure as "regenerate", never as "edit the Markdown".
