@@ -1,0 +1,28 @@
+schema_version: 1
+record_type: maintenance_event
+maintenance_id: maint_scope-ge-deltavision-omx-sr_20261202_out_of_service
+microscope: scope-ge-deltavision-omx-sr
+
+service_provider: internal
+
+# Date the status was recorded, not the date the fault began (unknown).
+started_utc: '2026-12-02T00:00:00Z'
+
+reason: issue_reported
+reason_details: >-
+  Reported out of order. The fault has not been recorded.
+
+action: other
+action_details: >-
+  Recorded the system as out of service. No repair work is recorded here.
+
+microscope_status_after: out_of_service
+status_notes: Out of service; the fault and its start date are not recorded.
+
+followup: >-
+  Ask BIU staff what the fault is, when it began, and whether a repair is planned.
+
+notes: >-
+  Status reported on 2026-12-02. started_utc is the date of that report, normalized to
+  00:00 UTC. system_down_since_utc and microscope_status_before are left out because
+  they are not known.
