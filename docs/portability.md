@@ -147,6 +147,30 @@ What is shared and what is not:
 Without `--root`, the site directory is the repository itself and the build is
 unchanged.
 
+### Pooled sites
+
+A pooled site publishes several sites' instruments on one dashboard, with a
+**Unit** filter on the fleet page, a unit chip on each card, and a Unit field on
+each instrument page (`?unit=<id>` preselects a unit). It holds no records of its
+own: its directory contains one authored file, `pool.yaml`, naming the member
+sites, and everything else is assembled from the members before the normal build:
+
+```bash
+python -m scripts.assemble_pooled_site --root sites/biu_lmu_both
+python -m scripts.dashboard_builder --strict --root sites/biu_lmu_both
+```
+
+The assembler copies the members' records and photos unchanged and generates
+`facility.yaml` with `facility.site_units` (each member's instrument IDs), the
+union of the members' `non_public_instrument_ids`, and each member's standard
+acknowledgement bound to that member's instruments. The dashboard takes an
+instrument's unit only from `facility.site_units`; when the key is present, every
+instrument must belong to exactly one unit. The assembly stops rather than guess
+when two members share an instrument ID or photo name, when their image-rights
+policies differ, or when a member records spare objectives (a pooled spare list
+would not say which unit owns an objective). Ledger gaps and audit PDFs stay per
+member site.
+
 `scripts/light_path_model.py` still documents the repository-level contract and
 reads the ledger at the repository root only, so its drift report does not yet
 include site directories.

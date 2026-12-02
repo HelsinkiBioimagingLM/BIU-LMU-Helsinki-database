@@ -21,3 +21,8 @@ env/
 .cursor/
 .copilot/
 .llm/
+
+# Pooled site: everything except pool.yaml is assembled from the member sites
+# (python -m scripts.assemble_pooled_site --root sites/biu_lmu_both).
+sites/biu_lmu_both/*
+!sites/biu_lmu_both/pool.yaml

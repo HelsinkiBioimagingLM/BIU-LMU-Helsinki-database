@@ -86,6 +86,15 @@ jobs:
             python scripts/enrich_sitemap_images.py --mkdocs "sites/$unit/mkdocs.yml" --site "site/$unit"
           done
 
+      - name: Build the pooled LMU + BIU site
+        # Assembled from sites/lmu and sites/biu (no records of its own); see
+        # scripts/assemble_pooled_site.py. Audit PDFs stay per unit.
+        run: |
+          python -m scripts.assemble_pooled_site --root sites/biu_lmu_both
+          python -m scripts.dashboard_builder --strict --root sites/biu_lmu_both
+          mkdocs build --strict -f sites/biu_lmu_both/mkdocs.yml -d "$PWD/site/biu_lmu_both"
+          python scripts/enrich_sitemap_images.py --mkdocs sites/biu_lmu_both/mkdocs.yml --site site/biu_lmu_both
+
       - name: Generate audit PDFs
         run: |
           for unit in lmu biu; do
