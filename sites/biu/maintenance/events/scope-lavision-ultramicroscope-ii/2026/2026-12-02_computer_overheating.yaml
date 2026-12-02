@@ -1,0 +1,28 @@
+schema_version: 1
+record_type: maintenance_event
+maintenance_id: maint_scope-lavision-ultramicroscope-ii_20261202_computer_overheating
+microscope: scope-lavision-ultramicroscope-ii
+
+service_provider: internal
+
+# Date the status was recorded, not the date the fault began (unknown).
+started_utc: '2026-12-02T00:00:00Z'
+
+reason: issue_reported
+reason_details: >-
+  The computer is overheating and the system is not currently operational.
+
+action: other
+action_details: >-
+  Recorded the system as out of service. No repair work is recorded here.
+
+microscope_status_after: out_of_service
+status_notes: The computer is overheating and the system is not currently operational.
+
+followup: >-
+  Ask BIU staff when the overheating began and whether a repair is planned.
+
+notes: >-
+  Status reported on 2026-12-02. started_utc is the date of that report, normalized to
+  00:00 UTC. system_down_since_utc and microscope_status_before are left out because
+  they are not known.
