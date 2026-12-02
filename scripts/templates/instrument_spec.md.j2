@@ -58,6 +58,12 @@ image_alt: "{{ social_image_alt }}"
 
   <div class="aic-hero__facts">
     <div class="aic-facts">
+      {% if instrument.site_unit %}
+      <div class="aic-fact">
+        <div class="aic-muted">Unit</div>
+        <div><a href="../../?unit={{ instrument.site_unit.id | urlencode }}">{{ instrument.site_unit.label }}</a></div>
+      </div>
+      {% endif %}
       <div class="aic-fact">
         <div class="aic-muted">Manufacturer</div>
         <div>{{ dto.identity.manufacturer or '—' }}</div>

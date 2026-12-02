@@ -212,6 +212,13 @@
   background: color-mix(in srgb, var(--md-default-fg-color) 8%, transparent);
 }
 
+/* Which core unit an instrument belongs to, on a site pooling several units. */
+.aic-chip--unit {
+  font-weight: 600;
+  border-color: var(--md-primary-fg-color);
+  background: transparent;
+}
+
 /* Instrument page hero */
 .aic-topactions { margin-bottom: 0.6rem; }
 

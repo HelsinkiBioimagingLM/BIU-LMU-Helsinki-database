@@ -1,7 +1,9 @@
 name: Deploy Dashboard
 on:
   push:
-    branches: ["main", "master"]
+    # biu-lmu-pooled: trial of the pooled site. Deploying from it needs the branch
+    # allowed in Settings > Environments > github-pages > Deployment branches.
+    branches: ["main", "master", "biu-lmu-pooled"]
     paths:
       - "sites/**"
       # Kept because upstream tests require it; an upstream inventory change
@@ -72,6 +74,15 @@ jobs:
             mkdocs build --strict -f "sites/$unit/mkdocs.yml" -d "$PWD/site/$unit"
             python scripts/enrich_sitemap_images.py --mkdocs "sites/$unit/mkdocs.yml" --site "site/$unit"
           done
+
+      - name: Build the pooled LMU + BIU site
+        # Assembled from sites/lmu and sites/biu (no records of its own); see
+        # scripts/assemble_pooled_site.py. Audit PDFs stay per unit.
+        run: |
+          python -m scripts.assemble_pooled_site --root sites/biu_lmu_both
+          python -m scripts.dashboard_builder --strict --root sites/biu_lmu_both
+          mkdocs build --strict -f sites/biu_lmu_both/mkdocs.yml -d "$PWD/site/biu_lmu_both"
+          python scripts/enrich_sitemap_images.py --mkdocs sites/biu_lmu_both/mkdocs.yml --site site/biu_lmu_both
 
       - name: Generate audit PDFs
         run: |

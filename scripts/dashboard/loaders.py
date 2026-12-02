@@ -154,6 +154,66 @@ def non_public_instrument_ids(
     return set(values)
 
 
+class SiteUnitsConfigError(ValueError):
+    """`facility.site_units` cannot be applied faithfully."""
+
+
+def site_units(
+    facility: dict[str, Any],
+    known_ids: set[str],
+) -> list[dict[str, Any]]:
+    """The units a pooled site groups its instruments into, as authored.
+
+    A site that publishes the records of several core units together lists them
+    in `facility.site_units` (`id`, `label`, `instrument_ids`). The unit of an
+    instrument is taken only from that list, never from names, locations or file
+    paths. A site without the key has no units and returns an empty list. When the
+    key is present, every instrument must belong to exactly one unit and every
+    listed ID must be a known record, so a renamed record fails the build instead
+    of dropping out of a unit filter.
+    """
+    values = facility.get("site_units")
+    if values is None:
+        return []
+    error = SiteUnitsConfigError
+    if not isinstance(values, list) or not values:
+        raise error("facility.site_units must be a non-empty list of units")
+    units: list[dict[str, Any]] = []
+    seen_unit_ids: set[str] = set()
+    owner: dict[str, str] = {}
+    for entry in values:
+        if not isinstance(entry, dict):
+            raise error("facility.site_units[] entries must be mappings with id, label and instrument_ids")
+        unit_id = entry.get("id")
+        label = entry.get("label")
+        ids = entry.get("instrument_ids")
+        if not isinstance(unit_id, str) or not unit_id.strip():
+            raise error("facility.site_units[].id must be non-empty text")
+        unit_id = unit_id.strip()
+        if unit_id in seen_unit_ids:
+            raise error(f"facility.site_units repeats unit id {unit_id!r}")
+        seen_unit_ids.add(unit_id)
+        if not isinstance(label, str) or not label.strip():
+            raise error(f"facility.site_units[{unit_id}].label must be non-empty text")
+        if not isinstance(ids, list) or any(not isinstance(value, str) for value in ids):
+            raise error(f"facility.site_units[{unit_id}].instrument_ids must be a list of instrument IDs")
+        for value in ids:
+            if value in owner:
+                raise error(
+                    f"instrument {value!r} is listed under both {owner[value]!r} and {unit_id!r} "
+                    "in facility.site_units"
+                )
+            owner[value] = unit_id
+        units.append({"id": unit_id, "label": label.strip(), "instrument_ids": list(ids)})
+    unknown = sorted(set(owner) - known_ids)
+    if unknown:
+        raise error("facility.site_units refers to unknown instrument IDs: " + ", ".join(unknown))
+    unassigned = sorted(known_ids - set(owner))
+    if unassigned:
+        raise error("facility.site_units does not assign a unit to: " + ", ".join(unassigned))
+    return units
+
+
 def load_vocabularies(vocab_dir: Path) -> dict[str, dict[str, Any]]:
     """Load vocabulary JSON export through the same strict vocabulary reader."""
     vocabulary = Vocabulary(vocab_dir)

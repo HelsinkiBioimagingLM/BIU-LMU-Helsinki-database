@@ -55,6 +55,7 @@ from scripts.dashboard.instrument_view import build_instrument_mega_dto, vocab_l
 from scripts.dashboard.llm_export import build_llm_inventory_payload
 from scripts.dashboard.loaders import (
     NonPublicInstrumentConfigError,
+    SiteUnitsConfigError,
     YamlLoadError,
     _event_output_instrument,
     _extract_log_date,
@@ -69,6 +70,7 @@ from scripts.dashboard.loaders import (
     load_instruments,
     load_vocabularies,
     non_public_instrument_ids,
+    site_units,
     validated_instrument_selection,
 )
 from scripts.dashboard.methods_export import (
@@ -703,6 +705,21 @@ def render_site(
         print(f"Facility configuration failed: {error}")
         return 1
 
+    # A pooled site (several core units published together) tags each record
+    # with its unit from facility.site_units; a single-unit site has none.
+    try:
+        units = site_units(facility, {inst["id"] for inst in [*instruments, *retired_instruments]})
+    except SiteUnitsConfigError as error:
+        print(f"Facility configuration failed: {error}")
+        return 1
+    unit_by_instrument = {
+        instrument_id: {"id": unit["id"], "label": unit["label"]}
+        for unit in units
+        for instrument_id in unit["instrument_ids"]
+    }
+    for inst in [*instruments, *retired_instruments]:
+        inst["site_unit"] = unit_by_instrument.get(inst["id"])
+
     instruments = [inst for inst in instruments if inst["id"] not in withheld_instrument_ids]
     retired_instruments = [
         inst for inst in retired_instruments if inst["id"] not in withheld_instrument_ids
@@ -1149,6 +1166,14 @@ def render_site(
     index_md = tpl_index.render(
         instruments=instruments,
         capability_filter_options=capability_filter_options,
+        unit_filter_options=[
+            {
+                "id": unit["id"],
+                "label": unit["label"],
+                "count": sum(1 for inst in instruments if (inst.get("site_unit") or {}).get("id") == unit["id"]),
+            }
+            for unit in units
+        ],
         counts=fleet_counts,
         site_jsonld_json=json_script_data(site_jsonld),
     )
@@ -1184,6 +1209,18 @@ def render_site(
         llm_records,
         route_family_coverage=route_family_coverage(vocabulary),
     )
+    if units:
+        # Derived summary for pooled sites: which unit each published record
+        # belongs to, straight from facility.site_units.
+        public_ids = {inst["id"] for inst in instruments}
+        llm_payload["site_units"] = [
+            {
+                "id": unit["id"],
+                "label": unit["label"],
+                "instrument_ids": [value for value in unit["instrument_ids"] if value in public_ids],
+            }
+            for unit in units
+        ]
     public_site_url = str(facility.get("public_site_url") or "").rstrip("/") + "/"
     source_repository_url = str(facility.get("source_repository_url") or "")
     source_commit = clean_text(os.getenv("GITHUB_SHA"))

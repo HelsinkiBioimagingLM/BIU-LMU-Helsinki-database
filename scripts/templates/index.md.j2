@@ -22,6 +22,18 @@ Need a particular objective? [Browse the objective catalogue](objective_pool.md)
     <input id="aicSearch" class="aic-input" type="search" placeholder="Name, manufacturer, model…" />
   </div>
 
+  {% if unit_filter_options %}
+  <div class="aic-fleetbar__group">
+    <label class="aic-label" for="aicUnit">Unit</label>
+    <select id="aicUnit" class="aic-select">
+      <option value="all">All units</option>
+      {% for unit in unit_filter_options %}
+      <option value="{{ unit.id | lower }}">{{ unit.label }} ({{ unit.count }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+
   <div class="aic-fleetbar__group">
     <label class="aic-label" for="aicModality">Filter by capability</label>
     <select id="aicModality" class="aic-select">
@@ -35,7 +47,7 @@ Need a particular objective? [Browse the objective catalogue](objective_pool.md)
   <div class="aic-fleetbar__spacer"></div>
 
   <div class="aic-fleetbar__group aic-fleetbar__hint" markdown="span">
-    Use the capability filter to narrow the list, or search for a microscope, manufacturer, or model.
+    Use the {% if unit_filter_options %}unit and capability filters{% else %}capability filter{% endif %} to narrow the list, or search for a microscope, manufacturer, or model.
   </div>
 </div>
 
@@ -53,6 +65,8 @@ Need a particular objective? [Browse the objective catalogue](objective_pool.md)
      data-name="{{ inst.display_name | lower }}"
      data-manufacturer="{{ inst.manufacturer | lower }}"
      data-model="{{ inst.model | lower }}"
+     data-unit="{{ (inst.site_unit.id if inst.site_unit else '') | lower }}"
+     data-unit-label="{{ (inst.site_unit.label if inst.site_unit else '') | lower }}"
      data-capabilities="{{ (inst.capabilities_primary_ids | default([])) | join(',') | lower }}"
      aria-label="Open {{ inst.display_name }}">
 
@@ -67,6 +81,7 @@ Need a particular objective? [Browse the objective catalogue](objective_pool.md)
       <div class="aic-card__meta">{{ inst.manufacturer }}{% if inst.model %} · {{ inst.model }}{% endif %}</div>
 
       <div class="aic-chiprow">
+        {% if inst.site_unit %}<span class="aic-chip aic-chip--unit">{{ inst.site_unit.label }}</span>{% endif %}
         {% for cap in (inst.capabilities_primary | default([]))[:4] %}
           <span class="aic-chip">{{ cap.label }}</span>
         {% endfor %}
@@ -83,6 +98,8 @@ Need a particular objective? [Browse the objective catalogue](objective_pool.md)
 <script>
 (function() {
   const capabilityEl = document.getElementById('aicModality');
+  // Present only on a site that pools several units (facility.site_units).
+  const unitEl = document.getElementById('aicUnit');
   const searchEl = document.getElementById('aicSearch');
   const countEl = document.getElementById('aicResultCount');
   const emptyEl = document.getElementById('aicNoResults');
@@ -92,6 +109,7 @@ Need a particular objective? [Browse the objective catalogue](objective_pool.md)
   function applyFilters() {
     const selectedCapability = (capabilityEl.value || 'all').toLowerCase();
     const q = (searchEl.value || '').trim().toLowerCase();
+    const selectedUnit = unitEl ? (unitEl.value || 'all').toLowerCase() : 'all';
 
     cards.forEach(card => {
       const cardModsStr = card.getAttribute('data-capabilities') || '';
@@ -100,19 +118,21 @@ Need a particular objective? [Browse the objective catalogue](objective_pool.md)
       const hay = [
         card.getAttribute('data-name') || '',
         card.getAttribute('data-manufacturer') || '',
-        card.getAttribute('data-model') || ''
+        card.getAttribute('data-model') || '',
+        card.getAttribute('data-unit-label') || ''
       ].join(' ');
 
       const matchesCapability = (selectedCapability === 'all') || cardModsList.includes(selectedCapability);
       const matchesQ = (!q) || hay.includes(q);
+      const matchesUnit = (selectedUnit === 'all') || (card.getAttribute('data-unit') || '') === selectedUnit;
 
-      card.style.display = (matchesCapability && matchesQ) ? '' : 'none';
+      card.style.display = (matchesCapability && matchesQ && matchesUnit) ? '' : 'none';
     });
 
     // Filtering every card out leaves a blank page, which reads as a broken
     // site rather than an empty result. Always say what happened.
     const shown = cards.filter(card => card.style.display !== 'none').length;
-    const filtered = (selectedCapability !== 'all') || Boolean(q);
+    const filtered = (selectedCapability !== 'all') || (selectedUnit !== 'all') || Boolean(q);
     countEl.textContent = filtered
       ? `Showing ${shown} of ${cards.length} microscopes.`
       : `Showing all ${cards.length} microscopes.`;
@@ -122,10 +142,27 @@ Need a particular objective? [Browse the objective catalogue](objective_pool.md)
   function resetFilters() {
     searchEl.value = '';
     capabilityEl.value = 'all';
+    if (unitEl) unitEl.value = 'all';
+    syncUnitParam();
     applyFilters();
     searchEl.focus();
   }
 
+  // ?unit=<id> preselects a unit, so a unit can link to its own view of the pool.
+  function syncUnitParam() {
+    if (!unitEl) return;
+    const url = new URL(window.location.href);
+    if (unitEl.value === 'all') url.searchParams.delete('unit');
+    else url.searchParams.set('unit', unitEl.value);
+    window.history.replaceState(null, '', url);
+  }
+  if (unitEl) {
+    const requested = (new URLSearchParams(window.location.search).get('unit') || '').toLowerCase();
+    if (requested && Array.from(unitEl.options).some(option => option.value === requested)) {
+      unitEl.value = requested;
+    }
+    unitEl.addEventListener('change', () => { syncUnitParam(); applyFilters(); });
+  }
   capabilityEl.addEventListener('change', applyFilters);
   searchEl.addEventListener('input', applyFilters);
   resetEl.addEventListener('click', resetFilters);
